@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Packet Highway</title>
+  <meta name="description" content="An interactive visual guide to network packets, protocols and Wireshark — packets as cars on a highway." />
+  <meta name="keywords" content="Jona, Packet Highway, Networking, CCNA, Wireshark" />
+  <meta name="author" content="Jona" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* ---------- Packet Highway page-specific styles ---------- */
+    .ph-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+    .ph-header { text-align: center; margin: 1.25rem 0 2rem; }
+    .ph-header h1 {
+      margin-bottom: 0.4rem;
+      background: linear-gradient(120deg, #f5e6c8 0%, var(--accent) 60%, #f5a524 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .ph-tagline { color: var(--text-muted); font-size: 1.02rem; max-width: 680px; margin: 0 auto; }
+
+    .ph-howto {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.75rem 0 2rem;
+    }
+    .ph-howto .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .ph-howto .step b { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; display:block; margin-bottom: 0.2rem; letter-spacing: 0.05em; }
+    .ph-howto .step code { color: var(--accent-2); }
+
+    /* ---------- Highway panel ---------- */
+    .ph-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px -30px rgba(0,0,0,0.7);
+      margin-bottom: 1.25rem;
+    }
+    .ph-panel-title {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.7rem 1.1rem;
+      border-bottom: 1px solid var(--border-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .ph-panel-title .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#34d399; margin-right:0.5rem; box-shadow:0 0 8px #34d399; animation: ph-pulse 2s infinite; }
+    @keyframes ph-pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    #highway { display: block; width: 100%; height: 380px; cursor: pointer; background: #0b0e13; }
+
+    .ph-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.4rem;
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+    }
+    .ph-ctl { display: flex; align-items: center; gap: 0.55rem; font-family:'JetBrains Mono',monospace; font-size: 0.74rem; color: var(--text-muted); letter-spacing: 0.03em; }
+    .ph-ctl input[type=range] { width: 110px; accent-color: var(--accent); cursor: pointer; }
+    .ph-ctl .val { color: var(--text); min-width: 3.2em; }
+    .ph-btn {
+      background: transparent; color: var(--accent); border: 1px solid var(--accent);
+      border-radius: 8px; padding: 0.35rem 0.9rem; margin: 0;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .ph-btn:hover { background: var(--accent); color: var(--bg); transform:none; }
+
+    .ph-filters { display: flex; align-items:center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--border-soft); }
+    .ph-filters .lbl { font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-muted); margin-right:0.3rem; }
+    .ph-chip {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
+      border-radius: 999px; padding: 0.22rem 0.8rem; margin: 0;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; cursor: pointer;
+      transition: all .15s;
+    }
+    .ph-chip:hover { border-color: var(--accent); color: var(--text); background: var(--bg-card); transform: none; }
+    .ph-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .ph-filters .hint { flex-basis: 100%; font-size: 0.74rem; color: var(--text-muted); font-style: italic; margin-top: 0.15rem; }
+
+    .ph-stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .ph-stat {
+      flex: 1 1 130px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.7rem 1rem; text-align: center;
+    }
+    .ph-stat .n { font-family:'Fraunces',serif; font-size: 1.5rem; font-weight: 600; color: var(--text); }
+    .ph-stat .l { font-family:'JetBrains Mono',monospace; font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); }
+    .ph-stat.lost .n { color: #f87171; }
+    .ph-stat.retx .n { color: var(--accent); }
+    .ph-stat.ok .n { color: #34d399; }
+
+    /* ---------- Capture table + dissection ---------- */
+    .ph-cols { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.25rem; margin-bottom: 2rem; }
+    .ph-capture-scroll { height: 320px; overflow-y: auto; }
+    table.ph-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+    .ph-table thead th {
+      position: sticky; top: 0; background: var(--bg-elev); color: var(--text-muted);
+      text-align: left; padding: 0.45rem 0.6rem; font-weight: 500; letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border); z-index: 2; text-transform: uppercase; font-size: 0.65rem;
+    }
+    .ph-table tbody td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--border-soft); color: var(--text); white-space: nowrap; }
+    .ph-table tbody tr { cursor: pointer; border-left: 3px solid transparent; }
+    .ph-table tbody tr:hover td { background: rgba(255,255,255,0.04); }
+    .ph-table tbody tr.sel td { background: var(--accent-soft); }
+    .ph-table tr.p-tcp  td:first-child { box-shadow: inset 3px 0 0 #58a6ff; }
+    .ph-table tr.p-udp  td:first-child { box-shadow: inset 3px 0 0 #a78bfa; }
+    .ph-table tr.p-icmp td:first-child { box-shadow: inset 3px 0 0 #f87171; }
+    .ph-table tr.p-dns  td:first-child { box-shadow: inset 3px 0 0 #fbbf24; }
+    .ph-table tr.p-http td:first-child { box-shadow: inset 3px 0 0 #34d399; }
+    .ph-table tr.p-tls  td:first-child { box-shadow: inset 3px 0 0 #f5a524; }
+    .ph-table tr.p-ssh  td:first-child { box-shadow: inset 3px 0 0 #2dd4bf; }
+    .ph-table tr.lost td { color: #f87171; background: rgba(248,113,113,0.06); }
+    .ph-table tr.retx td { color: #ffb4a8; background: rgba(248,113,113,0.10); }
+    .ph-table td.proto { font-weight: 700; }
+
+    .ph-dissect { padding: 0.9rem 1rem; height: 320px; overflow-y: auto; font-family:'JetBrains Mono',monospace; font-size: 0.76rem; }
+    .ph-dissect .empty { color: var(--text-muted); font-style: italic; padding: 1rem 0.25rem; font-family: 'Inter', sans-serif; }
+    .ph-dissect details { margin-bottom: 0.45rem; border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; }
+    .ph-dissect summary {
+      cursor: pointer; padding: 0.4rem 0.7rem; background: var(--bg-elev);
+      color: var(--accent-2); font-weight: 600; font-size: 0.74rem; list-style: none;
+    }
+    .ph-dissect summary::before { content: '▸ '; color: var(--text-muted); }
+    .ph-dissect details[open] summary::before { content: '▾ '; }
+    .ph-dissect .fields { padding: 0.45rem 0.8rem 0.55rem; }
+    .ph-dissect .f { display: flex; gap: 0.6rem; padding: 0.12rem 0; }
+    .ph-dissect .f .k { color: var(--text-muted); min-width: 9.5em; flex-shrink: 0; }
+    .ph-dissect .f .v { color: var(--text); word-break: break-all; }
+    .ph-dissect .f.note .v { color: var(--accent); font-style: italic; }
+
+    /* ---------- Legend ---------- */
+    .ph-legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .ph-veh-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem 1.1rem; transition: border-color .2s;
+    }
+    .ph-veh-card:hover { border-color: rgba(245,165,36,0.5); }
+    .ph-veh-card canvas { display: block; margin-bottom: 0.4rem; }
+    .ph-veh-card h3 { font-size: 1.02rem; margin-bottom: 0.3rem; }
+    .ph-veh-card p { font-size: 0.85rem; margin-bottom: 0.45rem; line-height: 1.55; }
+    .ph-veh-card .meta { font-family:'JetBrains Mono',monospace; font-size: 0.7rem; color: var(--text-muted); }
+    .ph-veh-card .meta code { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 5px; padding: 1px 7px; color: var(--accent); }
+
+    table.ph-events { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 1.25rem; }
+    .ph-events th { text-align: left; font-family:'JetBrains Mono',monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+    .ph-events td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border-soft); color: var(--text); vertical-align: top; line-height: 1.5; }
+    .ph-events td:first-child { white-space: nowrap; font-weight: 600; }
+    .ph-events td .mut { color: var(--text-muted); }
+
+    .ph-ws-tip {
+      background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--accent-2);
+      border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.65;
+    }
+    .ph-ws-tip b { color: var(--accent-2); }
+
+    /* ---------- Terminal ---------- */
+    .ph-term-panel { background: #0a0d12; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 25px 70px -30px rgba(0,0,0,0.7); }
+    .ph-term-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.6rem 1rem; background: var(--bg-elev); border-bottom: 1px solid var(--border-soft); }
+    .ph-term-bar .tl { width: 11px; height: 11px; border-radius: 50%; }
+    .ph-term-bar .tl.r { background: #f87171; } .ph-term-bar .tl.y { background: #fbbf24; } .ph-term-bar .tl.g { background: #34d399; }
+    .ph-term-bar .ttl { margin-left: 0.6rem; font-family:'JetBrains Mono',monospace; font-size: 0.74rem; color: var(--text-muted); }
+    .ph-term { height: 300px; overflow-y: auto; padding: 0.9rem 1.1rem; font-family:'JetBrains Mono',monospace; font-size: 0.8rem; line-height: 1.55; cursor: text; }
+    .ph-term .ln { white-space: pre-wrap; word-break: break-word; color: #c9d1d9; }
+    .ph-term .ln.cmd { color: #e6edf3; font-weight: 600; }
+    .ph-term .ln.ok { color: #34d399; }
+    .ph-term .ln.err { color: #f87171; }
+    .ph-term .ln.dim { color: #8b949e; font-style: italic; }
+    .ph-term .ln.accent { color: var(--accent); }
+    .ph-term-input { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem 0.8rem; }
+    .ph-term-input .prompt { font-family:'JetBrains Mono',monospace; font-size: 0.8rem; color: #34d399; white-space: nowrap; }
+    .ph-term-input input {
+      flex: 1; background: transparent; border: none; outline: none;
+      font-family:'JetBrains Mono',monospace; font-size: 0.8rem; color: #e6edf3; caret-color: var(--accent);
+    }
+    .ph-quick { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--border-soft); background: var(--bg-elev); }
+    .ph-quick .lbl { font-family:'JetBrains Mono',monospace; font-size: 0.7rem; color: var(--text-muted); align-self: center; margin-right: 0.25rem; }
+
+    footer.ph-footer { text-align:center; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+
+    @media (max-width: 860px) {
+      .ph-cols { grid-template-columns: 1fr; }
+      .ph-howto { grid-template-columns: 1fr; }
+      #highway { height: 320px; }
+    }
+  </style>
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1RMRF0MZMG');
+</script>
+
+<body>
+  <a class="back-link" href="/" onclick="if(history.length>1){history.back();return false;}">Back</a>
+
+  <div class="ph-wrap">
+    <header class="ph-header fade-in">
+      <h1>The Packet Highway</h1>
+      <p class="ph-tagline">Every piece of data your computer sends is chopped into <b style="color:var(--text)">packets</b> — little cars carrying a slice of cargo across the network. Watch them drive, crash, and get re-sent, then dissect them like you would in Wireshark.</p>
+    </header>
+
+    <div class="ph-howto fade-in delay-1">
+      <div class="step"><b>1 · WATCH</b>Each car below is one packet driving between <i>Your PC</i> and the <i>Internet</i>. Top lanes go out, bottom lanes come back.</div>
+      <div class="step"><b>2 · DISSECT</b>Click any car (or any row in the capture table) to open it up, layer by layer — exactly like Wireshark's packet details pane.</div>
+      <div class="step"><b>3 · BREAK IT</b>Crank the <i>packet loss</i> slider, then run <code>ping 8.8.8.8</code> in the terminal at the bottom. Watch your pings literally go up in flames.</div>
+    </div>
+
+    <!-- ============ HIGHWAY ============ -->
+    <section class="ph-panel fade-in delay-2">
+      <div class="ph-panel-title"><span><span class="dot"></span>Live traffic — interface eth0</span><span id="simClock">t = 0.0s</span></div>
+      <canvas id="highway"></canvas>
+      <div class="ph-controls">
+        <button class="ph-btn" id="btnPause">❚❚ Pause</button>
+        <label class="ph-ctl">Traffic <input type="range" id="ctlTraffic" min="0" max="100" value="40"><span class="val" id="valTraffic">40%</span></label>
+        <label class="ph-ctl">Packet loss <input type="range" id="ctlLoss" min="0" max="50" value="6"><span class="val" id="valLoss">6%</span></label>
+        <label class="ph-ctl">Speed <input type="range" id="ctlSpeed" min="40" max="220" value="100"><span class="val" id="valSpeed">1.0×</span></label>
+      </div>
+      <div class="ph-filters">
+        <span class="lbl">DISPLAY FILTER:</span>
+        <button class="ph-chip on" data-f="all">all</button>
+        <button class="ph-chip" data-f="tcp">tcp</button>
+        <button class="ph-chip" data-f="udp">udp</button>
+        <button class="ph-chip" data-f="icmp">icmp</button>
+        <button class="ph-chip" data-f="dns">dns</button>
+        <button class="ph-chip" data-f="http">http</button>
+        <button class="ph-chip" data-f="tls">tls</button>
+        <span class="hint">Just like Wireshark display filters: they change what you <i>see</i>, not what's on the wire. Note how <code>tcp</code> also matches HTTP and TLS cars — those ride inside TCP. DNS rides on UDP.</span>
+      </div>
+    </section>
+
+    <div class="ph-stats fade-in delay-2">
+      <div class="ph-stat"><div class="n" id="stCaptured">0</div><div class="l">Packets captured</div></div>
+      <div class="ph-stat ok"><div class="n" id="stDelivered">0</div><div class="l">Delivered</div></div>
+      <div class="ph-stat lost"><div class="n" id="stLost">0</div><div class="l">🔥 Lost</div></div>
+      <div class="ph-stat retx"><div class="n" id="stRetx">0</div><div class="l">TCP Retransmissions</div></div>
+    </div>
+
+    <!-- ============ CAPTURE + DISSECTION ============ -->
+    <h2>The capture — Wireshark's two panes</h2>
+    <p>Left: the <b style="color:var(--text)">packet list</b> — one row per car, newest at the bottom. Right: the <b style="color:var(--text)">packet details</b> — the selected packet opened up layer by layer (Ethernet → IP → TCP/UDP/ICMP → application). Click around!</p>
+    <div class="ph-cols">
+      <div class="ph-panel" style="margin:0">
+        <div class="ph-panel-title"><span>Packet list</span><label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;text-transform:none"><input type="checkbox" id="chkScroll" checked style="accent-color:var(--accent)">auto-scroll</label></div>
+        <div class="ph-capture-scroll" id="capScroll">
+          <table class="ph-table">
+            <thead><tr><th>No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Proto</th><th>Len</th><th>Info</th></tr></thead>
+            <tbody id="capBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ph-panel" style="margin:0">
+        <div class="ph-panel-title"><span>Packet details</span><span id="dissectNo"></span></div>
+        <div class="ph-dissect" id="dissect"><div class="empty">Click a car on the highway — or a row in the packet list — to dissect it here. 🔬</div></div>
+      </div>
+    </div>
+
+    <!-- ============ LEGEND ============ -->
+    <h2>Who's on the road?</h2>
+    <p>Each protocol gets its own vehicle. The metaphors aren't just cute — they match how the protocols actually behave.</p>
+    <div class="ph-legend-grid" id="legendGrid"></div>
+
+    <h2>Road incidents</h2>
+    <table class="ph-events">
+      <thead><tr><th style="width:200px">On the highway</th><th>In real networking</th></tr></thead>
+      <tbody>
+        <tr><td>🔥 Car catches fire &amp; veers off</td><td><b>Packet loss.</b> Congested routers drop packets when their queues overflow; Wi-Fi interference and faulty cables kill them too. The packet is simply gone — nobody sends an apology note. <span class="mut">Cause of ~every "why is it slow" ticket.</span></td></tr>
+        <tr><td>🚗 New car with a <b style="color:#ffb4a8">RETX</b> badge</td><td><b>TCP retransmission.</b> The sender never got an ACK back, so after a timeout it sends the segment again. This is why TCP is "reliable" — and why Wireshark paints these rows black/red under <i>Bad TCP</i>. Watch: a burning TCP car is always followed by a RETX car. A burning UDP bike is just… gone.</td></tr>
+        <tr><td>🚙🚙🚙 Three-sedan convoy<br><span class="mut">SYN → SYN-ACK → ACK</span></td><td><b>The TCP three-way handshake.</b> Before any real data moves, both sides agree to talk: "wanna talk?" (SYN), "sure, you?" (SYN-ACK), "yep!" (ACK). Every web page, every SSH session starts with this exact convoy.</td></tr>
+        <tr><td>🛣️ Car stopped mid-highway,<br>police car drives back</td><td><b>TTL expired</b> (run <code style="color:var(--accent-2)">traceroute</code> in the terminal). Every IP packet has a Time-To-Live counter; each router decreases it by 1 and discards the packet at 0, sending back an ICMP "Time Exceeded". Traceroute maps the route by sending packets with TTL 1, 2, 3…</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ph-ws-tip">
+      <b>Wireshark cheat-sheet:</b> this page <i>is</i> Wireshark's layout. The <b>packet list</b> above = Wireshark's top pane. The <b>packet details</b> tree = the middle pane. The <b>display filter</b> chips = the green filter bar (<code>tcp</code>, <code>dns</code>, <code>icmp</code>…). In real Wireshark you'd start a capture on an interface (like <code>eth0</code> or <code>Wi-Fi</code>), generate some traffic, then filter the noise away. Try it after playing here — it'll feel familiar.
+    </div>
+
+    <!-- ============ TERMINAL ============ -->
+    <h2>The network toolbox</h2>
+    <p>A little terminal wired straight into the highway: every command sends <i>real</i> cars up there. Crank packet loss and watch <code style="color:var(--accent-2)">ping</code> time out while <code style="color:var(--accent-2)">ssh</code> shrugs it off — that's UDP/ICMP vs TCP in one experiment.</p>
+    <section class="ph-term-panel fade-in">
+      <div class="ph-term-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="ttl">student@packet-highway: ~</span></div>
+      <div class="ph-term" id="termOut"></div>
+      <form class="ph-term-input" id="termForm" autocomplete="off">
+        <span class="prompt" id="termPrompt">student@ph:~$</span>
+        <input type="text" id="termIn" spellcheck="false" placeholder="type 'help' to see commands…" aria-label="terminal input" />
+      </form>
+      <div class="ph-quick">
+        <span class="lbl">TRY:</span>
+        <button class="ph-chip" data-cmd="ping 8.8.8.8">ping 8.8.8.8</button>
+        <button class="ph-chip" data-cmd="nslookup google.com">nslookup google.com</button>
+        <button class="ph-chip" data-cmd="traceroute cisco.com">traceroute cisco.com</button>
+        <button class="ph-chip" data-cmd="ssh admin@10.0.0.5">ssh admin@10.0.0.5</button>
+        <button class="ph-chip" data-cmd="curl jiglo.ca">curl jiglo.ca</button>
+        <button class="ph-chip" data-cmd="help">help</button>
+      </div>
+    </section>
+
+    <footer class="ph-footer">
+      <p>Built while studying for the CCNA · Packets were harmed in the making of this page 🔥 · © 2026 Jona</p>
+    </footer>
+  </div>
+
+<script>
+(() => {
+'use strict';
+
+/* ============================== utilities ============================== */
+const $ = id => document.getElementById(id);
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    this.moveTo(x + r, y);
+    this.arcTo(x + w, y, x + w, y + h, r);
+    this.arcTo(x + w, y + h, x, y + h, r);
+    this.arcTo(x, y + h, x, y, r);
+    this.arcTo(x, y, x + w, y, r);
+    this.closePath();
+  };
+}
+
+/* ============================== constants ============================== */
+const PROTO = {
+  tcp:  { color: '#58a6ff', vehicle: 'sedan' },
+  udp:  { color: '#a78bfa', vehicle: 'moto'  },
+  icmp: { color: '#f87171', vehicle: 'police'},
+  dns:  { color: '#fbbf24', vehicle: 'taxi'  },
+  http: { color: '#34d399', vehicle: 'truck' },
+  tls:  { color: '#f5a524', vehicle: 'truck' },
+  ssh:  { color: '#2dd4bf', vehicle: 'sedan' },
+};
+const VEHICLE_SPEED = { sedan: 1.0, moto: 1.4, police: 1.18, taxi: 1.25, truck: 0.78 };
+const MY_IP = '192.168.1.23';
+const MY_MAC = 'a4:5e:60:e8:13:37';
+const GW_MAC = '3c:84:6a:b0:0e:01';
+
+const HOSTS = {
+  'google.com': '142.250.72.14', 'www.google.com': '142.250.72.14',
+  'youtube.com': '142.250.72.78', 'github.com': '140.82.112.3',
+  'cisco.com': '72.163.4.185', 'jiglo.ca': '185.199.108.153',
+  'dns.google': '8.8.8.8', 'one.one.one.one': '1.1.1.1',
+  'lab-server.local': '10.0.0.5', 'lab-server': '10.0.0.5',
+};
+const RDNS = { '8.8.8.8': 'dns.google', '1.1.1.1': 'one.one.one.one', '10.0.0.5': 'lab-server.local' };
+const isIP = s => /^\d{1,3}(\.\d{1,3}){3}$/.test(s);
+
+/* ============================== sim state ============================== */
+const sim = {
+  t: 0, running: true,
+  lossPct: 6, traffic: 40, speedMul: 1,
+  cars: [], particles: [], floats: [], events: [],
+  pktNo: 0, packets: new Map(),       // no -> pkt record
+  stats: { captured: 0, delivered: 0, lost: 0, retx: 0 },
+  filter: 'all',
+  selectedNo: null,
+  spawnAcc: 0,
+  laneLast: [ -9, -9, -9, -9 ],       // sim.t of last spawn per lane
+};
+
+/* ============================== canvas / geometry ============================== */
+const cv = $('highway');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, geo = null;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const laneH = H < 340 ? 38 : 44;
+  const roadH = laneH * 4 + 10;
+  const roadTop = Math.max(86, (H - roadH) / 2 + 18);
+  geo = {
+    laneH, roadTop, roadH,
+    median: roadTop + laneH * 2,
+    x0: 92, x1: W - 92,
+    laneY: i => i < 2 ? roadTop + laneH * (i + 0.5) : roadTop + 10 + laneH * (i + 0.5),
+  };
+  geo.len = geo.x1 - geo.x0;
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ============================== car engine ============================== */
+let carId = 0;
+function travelSecs(vehicle) {
+  return geo.len / (170 * VEHICLE_SPEED[vehicle] * sim.speedMul);
+}
+
+/**
+ * Spawn one car/packet.
+ * spec: { proto, info, dir(1 out | -1 back), label, startP, maxP, app,
+ *         noLoss, retxDepth, quiet(no capture row), onArrive, onLost, onRetx, meta }
+ */
+function spawnCar(spec) {
+  const proto = spec.proto;
+  const base = PROTO[proto];
+  const dirLanes = spec.dir === 1 ? [0, 1] : [2, 3];
+  // pick the lane that has been free the longest
+  const lane = sim.laneLast[dirLanes[0]] <= sim.laneLast[dirLanes[1]] ? dirLanes[0] : dirLanes[1];
+  sim.laneLast[lane] = sim.t;
+
+  const willBurn = !spec.noLoss && (Math.random() * 100 < sim.lossPct);
+  const car = {
+    id: ++carId,
+    proto, tags: spec.tags || [proto],
+    vehicle: spec.vehicle || base.vehicle,
+    color: base.color,
+    dir: spec.dir, lane,
+    p: spec.startP ?? 0,
+    maxP: spec.maxP ?? 1,
+    speed: 170 * VEHICLE_SPEED[spec.vehicle || base.vehicle] * rand(0.93, 1.07),
+    label: spec.label,
+    state: 'driving',
+    burnAt: willBurn ? rand(0.28, 0.72) * (spec.maxP ?? 1) : 99,
+    burnT: 0, offY: 0, rot: 0, alpha: 1,
+    wobble: rand(0, 6.28),
+    retxDepth: spec.retxDepth || 0,
+    isRetx: !!spec.isRetx,
+    spec,
+    pktNo: null,
+  };
+  sim.cars.push(car);
+
+  if (!spec.quiet) {
+    const pkt = logPacket(car, spec);
+    car.pktNo = pkt.no;
+  }
+  return car;
+}
+
+/** Promise wrapper used by the terminal: resolves when the packet (or its
+ *  TCP retransmission) arrives, or when it is definitively lost. */
+function sendPacket(spec) {
+  return new Promise(resolve => {
+    const t0 = sim.t;
+    spec.onArrive = car => resolve({ arrived: true, secs: sim.t - t0, retx: car.isRetx, car });
+    spec.onLost = () => resolve({ arrived: false, secs: sim.t - t0 });
+    spawnCar(spec);
+  });
+}
+
+function scheduleEvent(delaySecs, fn, depCar) {
+  sim.events.push({ t: sim.t + delaySecs, fn, depCar });
+}
+
+function carLost(car) {
+  car.lostFinal = true;
+  sim.stats.lost++;
+  markRowLost(car.pktNo);
+  addFloat(carX(car), geo.laneY(car.lane) + car.offY - 30, 'PACKET LOST', '#f87171');
+
+  const isTcpFamily = car.tags.includes('tcp');
+  if (isTcpFamily && car.retxDepth < 2) {
+    // TCP notices the missing ACK and retransmits
+    scheduleEvent(rand(0.8, 1.2), () => {
+      sim.stats.retx++;
+      spawnCar({
+        ...car.spec,
+        isRetx: true,
+        retxDepth: car.retxDepth + 1,
+        label: car.label,
+        info: '[TCP Retransmission] ' + (car.spec.info || ''),
+        onArrive: car.spec.onArrive, onLost: car.spec.onLost,
+      });
+      if (car.spec.onRetx) car.spec.onRetx();
+    });
+  } else if (car.spec.onLost) {
+    car.spec.onLost(car);
+  }
+}
+
+function carArrived(car) {
+  sim.stats.delivered++;
+  if (car.maxP < 1) {
+    // traceroute probe: TTL hit zero mid-highway
+    addFloat(carX(car), geo.laneY(car.lane) - 26, 'TTL=0 ⛔', '#f87171', 1.2);
+  } else {
+    // little pulse at the endpoint
+    addFloat(car.dir === 1 ? geo.x1 + 26 : geo.x0 - 26, geo.laneY(car.lane), '✓', '#34d399', 0.7);
+  }
+  if (car.spec.onArrive) car.spec.onArrive(car);
+}
+
+const carX = car => car.dir === 1 ? geo.x0 + car.p * geo.len : geo.x1 - car.p * geo.len;
+
+function addFloat(x, y, text, color, life = 1.4) {
+  sim.floats.push({ x, y, text, color, life, max: life });
+}
+
+/* ============================== ambient scenarios ============================== */
+const EPHEMERAL = () => 49152 + Math.floor(Math.random() * 14000);
+
+function scenarioWebLoad() {
+  const host = pick(['google.com', 'youtube.com', 'github.com', 'jiglo.ca']);
+  const ip = HOSTS[host];
+  const sport = EPHEMERAL();
+  const https = Math.random() < 0.55;
+  const port = https ? 443 : 80;
+  const tD = travelSecs('taxi'), tS = travelSecs('sedan'), tT = travelSecs('truck');
+
+  const q = spawnCar({ proto: 'dns', tags: ['udp', 'dns'], dir: 1, label: 'DNS ?', info: `Standard query A ${host}`, meta: { app: 'dnsq', host, sport: EPHEMERAL(), dport: 53, dst: '8.8.8.8' } });
+  scheduleEvent(tD + 0.25, () => {
+    spawnCar({ proto: 'dns', tags: ['udp', 'dns'], dir: -1, label: 'DNS ✓', info: `Standard query response A ${host} → ${ip}`, meta: { app: 'dnsr', host, ip, sport: 53, dport: q.spec.meta.sport, src: '8.8.8.8' } });
+  }, q);
+
+  let t = tD * 2 + 0.55;
+  const syn = { proto: 'tcp', dir: 1, label: 'SYN', info: `${sport} → ${port} [SYN] Seq=0 Win=64240`, meta: { flags: 'SYN', sport, dport: port, dst: ip, host } };
+  const synCar = { ref: null };
+  scheduleEvent(t, () => { synCar.ref = spawnCar(syn); });
+  scheduleEvent(t += tS + 0.18, () => spawnCar({ proto: 'tcp', dir: -1, label: 'SYN-ACK', info: `${port} → ${sport} [SYN, ACK] Seq=0 Ack=1`, meta: { flags: 'SYN, ACK', sport: port, dport: sport, src: ip, host } }));
+  scheduleEvent(t += tS + 0.18, () => spawnCar({ proto: 'tcp', dir: 1, label: 'ACK', info: `${sport} → ${port} [ACK] Seq=1 Ack=1`, meta: { flags: 'ACK', sport, dport: port, dst: ip, host } }));
+  t += tS + 0.25;
+  if (https) {
+    scheduleEvent(t, () => spawnCar({ proto: 'tls', tags: ['tcp', 'tls'], dir: 1, label: 'TLS 🔒', info: 'Client Hello (SNI: ' + host + ')', meta: { app: 'tls', host, sport, dport: port, dst: ip } }));
+    scheduleEvent(t + tT + 0.3, () => spawnCar({ proto: 'tls', tags: ['tcp', 'tls'], dir: -1, label: 'TLS 🔒', info: 'Application Data (encrypted)', meta: { app: 'tls', host, sport: port, dport: sport, src: ip } }));
+  } else {
+    scheduleEvent(t, () => spawnCar({ proto: 'http', tags: ['tcp', 'http'], dir: 1, label: 'HTTP GET', info: `GET / HTTP/1.1  Host: ${host}`, meta: { app: 'httpq', host, sport, dport: port, dst: ip } }));
+    scheduleEvent(t + tT + 0.35, () => spawnCar({ proto: 'http', tags: ['tcp', 'http'], dir: -1, label: 'HTTP 200', info: 'HTTP/1.1 200 OK  (text/html)', meta: { app: 'httpr', host, sport: port, dport: sport, src: ip } }));
+  }
+}
+
+function scenarioStream() {
+  // someone is on a video call: a burst of UDP bikes coming back
+  const n = 3 + Math.floor(Math.random() * 3);
+  const sport = EPHEMERAL();
+  for (let i = 0; i < n; i++) {
+    scheduleEvent(i * 0.45, () => spawnCar({
+      proto: 'udp', dir: -1, label: 'UDP',
+      info: `RTP video stream  3478 → ${sport}  Len=1180`,
+      meta: { app: 'rtp', sport: 3478, dport: sport, src: '142.250.72.78', host: 'video call' },
+    }));
+  }
+}
+
+function scenarioPing() {
+  const ip = pick(['8.8.8.8', '1.1.1.1']);
+  const c = spawnCar({ proto: 'icmp', dir: 1, label: 'ICMP →', info: `Echo (ping) request  id=0x0a4${Math.floor(rand(0,9))}, seq=${Math.floor(rand(1, 99))}`, meta: { icmp: 'req', dst: ip } });
+  scheduleEvent(travelSecs('police') + 0.2, () => spawnCar({ proto: 'icmp', dir: -1, label: 'ICMP ←', info: 'Echo (ping) reply', meta: { icmp: 'rep', src: ip } }), c);
+}
+
+function scenarioDns() {
+  const host = pick(Object.keys(HOSTS));
+  const sport = EPHEMERAL();
+  const q = spawnCar({ proto: 'dns', tags: ['udp', 'dns'], dir: 1, label: 'DNS ?', info: `Standard query A ${host}`, meta: { app: 'dnsq', host, sport, dport: 53, dst: '8.8.8.8' } });
+  scheduleEvent(travelSecs('taxi') + 0.25, () => spawnCar({ proto: 'dns', tags: ['udp', 'dns'], dir: -1, label: 'DNS ✓', info: `Standard query response A ${host} → ${HOSTS[host]}`, meta: { app: 'dnsr', host, ip: HOSTS[host], sport: 53, dport: sport, src: '8.8.8.8' } }), q);
+}
+
+const SCENARIOS = [
+  [scenarioWebLoad, 4], [scenarioStream, 2.4], [scenarioPing, 2], [scenarioDns, 1.6],
+];
+function runRandomScenario() {
+  let total = SCENARIOS.reduce((s, x) => s + x[1], 0), r = Math.random() * total;
+  for (const [fn, w] of SCENARIOS) { if ((r -= w) <= 0) return fn(); }
+}
+
+/* ============================== packet log / capture table ============================== */
+const capBody = $('capBody');
+const capScroll = $('capScroll');
+const MAX_ROWS = 220;
+
+function pktLen(spec) {
+  const m = spec.meta || {};
+  if (spec.proto === 'tcp') return m.flags === 'ACK' ? 66 : 74;
+  if (spec.proto === 'icmp') return 98;
+  if (spec.proto === 'dns') return m.app === 'dnsr' ? 90 + (m.host || '').length * 2 : 72 + (m.host || '').length;
+  if (spec.proto === 'http') return m.app === 'httpq' ? 583 : 1514;
+  if (spec.proto === 'tls') return spec.dir === 1 ? 571 : 1514;
+  if (spec.proto === 'ssh') return 102;
+  return 1222; // udp stream
+}
+
+function logPacket(car, spec) {
+  const m = spec.meta || {};
+  const no = ++sim.pktNo;
+  sim.stats.captured++;
+  const src = spec.dir === 1 ? MY_IP : (m.src || 'remote');
+  const dst = spec.dir === 1 ? (m.dst || 'remote') : MY_IP;
+  const pkt = { no, t: sim.t, src, dst, proto: spec.proto, len: pktLen(spec), info: spec.info || spec.label, spec, car };
+  sim.packets.set(no, pkt);
+
+  const tr = document.createElement('tr');
+  tr.dataset.no = no;
+  tr.className = 'p-' + spec.proto + (car.isRetx ? ' retx' : '');
+  tr.innerHTML = `<td>${no}</td><td>${pkt.t.toFixed(3)}</td><td>${src}</td><td>${dst}</td>` +
+    `<td class="proto" style="color:${PROTO[spec.proto].color}">${spec.proto.toUpperCase()}</td><td>${pkt.len}</td><td>${escapeHtml(pkt.info)}</td>`;
+  tr.addEventListener('click', () => selectPacket(no, true));
+  applyRowFilter(tr, spec);
+  capBody.appendChild(tr);
+
+  while (capBody.children.length > MAX_ROWS) {
+    const first = capBody.firstChild;
+    sim.packets.delete(+first.dataset.no);
+    first.remove();
+  }
+  if ($('chkScroll').checked) capScroll.scrollTop = capScroll.scrollHeight;
+  return pkt;
+}
+
+function markRowLost(no) {
+  if (!no) return;
+  const row = capBody.querySelector(`tr[data-no="${no}"]`);
+  if (row) {
+    row.classList.add('lost');
+    row.lastChild.textContent = '🔥 ' + row.lastChild.textContent + '  [never arrived]';
+  }
+}
+
+function escapeHtml(s) { const d = document.createElement('span'); d.textContent = s ?? ''; return d.innerHTML; }
+
+/* ---------- selection + dissection ---------- */
+function selectPacket(no, fromTable) {
+  sim.selectedNo = no;
+  capBody.querySelectorAll('tr.sel').forEach(r => r.classList.remove('sel'));
+  const row = capBody.querySelector(`tr[data-no="${no}"]`);
+  if (row) {
+    row.classList.add('sel');
+    if (!fromTable) row.scrollIntoView({ block: 'nearest' });
+  }
+  renderDissect(sim.packets.get(no));
+}
+
+function layer(title, fields) {
+  return `<details open><summary>${title}</summary><div class="fields">` +
+    fields.map(([k, v, note]) => `<div class="f${note ? ' note' : ''}"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('') +
+    `</div></details>`;
+}
+
+function renderDissect(pkt) {
+  const el = $('dissect');
+  if (!pkt) { el.innerHTML = '<div class="empty">That packet has scrolled out of the capture buffer.</div>'; return; }
+  const { spec } = pkt;
+  const m = spec.meta || {};
+  const out = spec.dir === 1;
+  $('dissectNo').textContent = 'frame #' + pkt.no;
+
+  const layers = [];
+  layers.push(layer(`Frame ${pkt.no}: ${pkt.len} bytes on wire`, [
+    ['Arrival time', 't = ' + pkt.t.toFixed(3) + ' s'],
+    ['Interface', 'eth0 (the highway)'],
+    ['Protocols in frame', 'eth:ip:' + (spec.tags || [spec.proto]).join(':')],
+  ]));
+  layers.push(layer('Ethernet II', [
+    ['Source MAC', out ? MY_MAC + '  (your NIC)' : GW_MAC + '  (your router)'],
+    ['Destination MAC', out ? GW_MAC + '  (your router)' : MY_MAC + '  (your NIC)'],
+    ['Type', 'IPv4 (0x0800)'],
+    ['💡', 'MACs only matter on the local link — the frame is re-addressed at every router. The IP addresses below survive the whole trip.', true],
+  ]));
+  layers.push(layer('Internet Protocol Version 4', [
+    ['Source', pkt.src],
+    ['Destination', pkt.dst],
+    ['TTL', out ? '64' : '57  (started at 64 — it crossed 7 routers)'],
+    ['Protocol', spec.proto === 'icmp' ? 'ICMP (1)' : (spec.tags || []).includes('udp') ? 'UDP (17)' : 'TCP (6)'],
+  ]));
+
+  if (spec.proto === 'icmp') {
+    layers.push(layer('Internet Control Message Protocol', [
+      ['Type', m.icmp === 'rep' ? '0 (Echo reply)' : m.icmp === 'ttl' ? '11 (Time-to-live exceeded)' : '8 (Echo request)'],
+      ['Code', '0'],
+      ['💡', 'ICMP is the network\'s feedback system — no ports, no data delivery. Ping and traceroute live here.', true],
+    ]));
+  } else if ((spec.tags || []).includes('udp')) {
+    layers.push(layer('User Datagram Protocol', [
+      ['Source port', String(m.sport ?? EPHEMERAL())],
+      ['Destination port', String(m.dport ?? 53)],
+      ['Length', String(pkt.len - 34)],
+      ['💡', 'No handshake, no ACKs, no retransmission. Fire and forget.', true],
+    ]));
+  } else {
+    layers.push(layer('Transmission Control Protocol', [
+      ['Source port', String(m.sport ?? 49832)],
+      ['Destination port', String(m.dport ?? 443)],
+      ['Flags', m.flags ? '[' + m.flags + ']' : '[PSH, ACK]'],
+      ['Window', '64240'],
+      ['💡', 'Sequence numbers + ACKs are how TCP notices loss and retransmits.', true],
+    ]));
+  }
+
+  if (m.app === 'dnsq') layers.push(layer('Domain Name System (query)', [['Question', m.host + ':  type A, class IN'], ['💡', '"What IP address is ' + m.host + '?" — sent to your DNS server.', true]]));
+  if (m.app === 'dnsr') layers.push(layer('Domain Name System (response)', [['Question', m.host + ':  type A'], ['Answer', m.host + ' = ' + (m.ip || HOSTS[m.host] || '?')], ['TTL', '300 (cache me for 5 min)']]));
+  if (m.app === 'nx') layers.push(layer('Domain Name System (response)', [['Question', m.host + ':  type A'], ['Reply code', 'NXDOMAIN — no such name']]));
+  if (m.app === 'httpq') layers.push(layer('Hypertext Transfer Protocol', [['Request', 'GET / HTTP/1.1'], ['Host', m.host], ['User-Agent', 'PacketHighway/1.0']]));
+  if (m.app === 'httpr') layers.push(layer('Hypertext Transfer Protocol', [['Status', 'HTTP/1.1 200 OK'], ['Content-Type', 'text/html'], ['💡', '1514 bytes = a full Ethernet frame. Big downloads arrive as streams of maximum-size frames.', true]]));
+  if (m.app === 'tls') layers.push(layer('Transport Layer Security', [['Content', spec.info || 'Application Data'], ['💡', 'Encrypted — Wireshark can see THAT you talked to ' + (m.host || 'the server') + ' (via SNI), but not WHAT you said.', true]]));
+  if (m.app === 'ssh') layers.push(layer('SSH Protocol', [['Content', spec.info || 'Encrypted packet'], ['💡', 'Everything after the banner exchange is encrypted.', true]]));
+
+  el.innerHTML = layers.join('');
+}
+
+/* ---------- display filter ---------- */
+function applyRowFilter(tr, spec) {
+  const f = sim.filter;
+  const show = f === 'all' || (spec.tags || [spec.proto]).includes(f);
+  tr.style.display = show ? '' : 'none';
+}
+document.querySelectorAll('.ph-filters .ph-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.ph-filters .ph-chip').forEach(c => c.classList.remove('on'));
+    chip.classList.add('on');
+    sim.filter = chip.dataset.f;
+    capBody.querySelectorAll('tr').forEach(tr => {
+      const pkt = sim.packets.get(+tr.dataset.no);
+      if (pkt) applyRowFilter(tr, pkt.spec);
+    });
+  });
+});
+
+/* ============================== drawing ============================== */
+const STARS = Array.from({ length: 40 }, () => [Math.random(), Math.random() * 0.18, Math.random()]);
+
+function drawScene() {
+  ctx.clearRect(0, 0, W, H);
+  const g = geo;
+
+  // night sky + stars
+  const sky = ctx.createLinearGradient(0, 0, 0, g.roadTop);
+  sky.addColorStop(0, '#0b0e13'); sky.addColorStop(1, '#10151d');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, g.roadTop);
+  ctx.fillStyle = 'rgba(230,237,243,0.5)';
+  for (const [sx, sy, tw] of STARS) {
+    ctx.globalAlpha = 0.2 + 0.5 * Math.abs(Math.sin(sim.t * 0.7 + tw * 9));
+    ctx.fillRect(sx * W, 6 + sy * H, 1.6, 1.6);
+  }
+  ctx.globalAlpha = 1;
+
+  // grass below road
+  ctx.fillStyle = '#0d1219';
+  ctx.fillRect(0, g.roadTop + g.roadH, W, H - g.roadTop - g.roadH);
+
+  // asphalt
+  ctx.fillStyle = '#191f29';
+  ctx.fillRect(0, g.roadTop, W, g.roadH);
+
+  // shoulders
+  ctx.strokeStyle = 'rgba(230,237,243,0.55)'; ctx.lineWidth = 2; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(0, g.roadTop + 3); ctx.lineTo(W, g.roadTop + 3); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, g.roadTop + g.roadH - 3); ctx.lineTo(W, g.roadTop + g.roadH - 3); ctx.stroke();
+
+  // lane dividers (dashed)
+  ctx.strokeStyle = 'rgba(230,237,243,0.22)'; ctx.lineWidth = 2; ctx.setLineDash([16, 18]);
+  for (const yy of [g.roadTop + g.laneH, g.median + 10 + g.laneH]) {
+    ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+  }
+  // median double-yellow
+  ctx.setLineDash([]); ctx.strokeStyle = 'rgba(245,165,36,0.7)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, g.median + 3); ctx.lineTo(W, g.median + 3); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, g.median + 7); ctx.lineTo(W, g.median + 7); ctx.stroke();
+
+  // direction arrows
+  ctx.fillStyle = 'rgba(230,237,243,0.18)';
+  ctx.font = '14px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+  for (let i = 0; i < 4; i++) {
+    const ch = i < 2 ? '→' : '←';
+    for (let x = W * 0.3; x < W * 0.8; x += W * 0.4) ctx.fillText(ch, x, g.laneY(i) + 5);
+  }
+
+  // gantry sign
+  const gw = Math.min(330, W * 0.4), gx = (W - gw) / 2, gy = 14;
+  ctx.fillStyle = 'rgba(230,237,243,0.25)';
+  ctx.fillRect(gx + 6, gy, 4, g.roadTop - gy); ctx.fillRect(gx + gw - 10, gy, 4, g.roadTop - gy);
+  ctx.fillStyle = '#14532d'; ctx.strokeStyle = 'rgba(230,237,243,0.5)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(gx, gy, gw, 44, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e6edf3'; ctx.font = '600 15px "JetBrains Mono", monospace';
+  ctx.fillText('PACKET HIGHWAY', gx + gw / 2, gy + 19);
+  ctx.font = '10px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(230,237,243,0.75)';
+  ctx.fillText('YOUR PC ⇄ INTERNET · NEXT EXIT 127.0.0.1', gx + gw / 2, gy + 35);
+
+  drawEndpoint(geo.x0 - 46, '💻', 'Your PC', MY_IP);
+  drawEndpoint(geo.x1 + 46, '🌐', 'Internet', 'many servers');
+}
+
+function drawEndpoint(x, emoji, name, sub) {
+  const y = geo.roadTop + geo.roadH / 2;
+  ctx.save();
+  ctx.fillStyle = '#1a212c'; ctx.strokeStyle = '#262d39'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(x - 40, y - 52, 80, 104, 12); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.font = '30px serif'; ctx.fillText(emoji, x, y - 8);
+  ctx.font = '600 11px "Inter", sans-serif'; ctx.fillStyle = '#e6edf3'; ctx.fillText(name, x, y + 16);
+  ctx.font = '9px "JetBrains Mono", monospace'; ctx.fillStyle = '#8b949e'; ctx.fillText(sub, x, y + 32);
+  ctx.restore();
+}
+
+function drawVehicle(c, vehicle, color, x, y, dir, opt = {}) {
+  const a = opt.alpha ?? 1;
+  c.save();
+  c.translate(x, y);
+  c.rotate((opt.rot || 0) * dir);
+  c.scale(dir, 1);
+  c.globalAlpha = a;
+
+  const dark = '#0a0c10';
+  if (vehicle === 'truck') {
+    const L = 74, Wd = 21;
+    wheels(c, [[-24, Wd / 2 + 1], [-24, -Wd / 2 - 1], [8, Wd / 2 + 1], [8, -Wd / 2 - 1], [26, Wd / 2 + 1], [26, -Wd / 2 - 1]]);
+    c.fillStyle = '#272f3e'; c.strokeStyle = color; c.lineWidth = 1.5;
+    c.beginPath(); c.roundRect(-L / 2, -Wd / 2 - 1, L - 22, Wd + 2, 4); c.fill(); c.stroke();
+    c.fillStyle = color;
+    c.beginPath(); c.roundRect(L / 2 - 19, -Wd / 2 + 1, 19, Wd - 2, 4); c.fill();
+    c.fillStyle = 'rgba(0,0,0,0.4)';
+    c.beginPath(); c.roundRect(L / 2 - 15, -Wd / 2 + 4, 5, Wd - 8, 2); c.fill();
+    lights(c, L);
+  } else if (vehicle === 'moto') {
+    wheels(c, [[-8, 0], [9, 0]], 3.4);
+    c.fillStyle = color;
+    c.beginPath(); c.roundRect(-9, -3, 19, 6, 3); c.fill();
+    c.fillStyle = '#10151d';
+    c.beginPath(); c.arc(-1, 0, 3.6, 0, 7); c.fill();
+    c.fillStyle = 'rgba(255,247,214,0.95)';
+    c.beginPath(); c.arc(10.5, 0, 1.6, 0, 7); c.fill();
+  } else {
+    const L = 46, Wd = 20;
+    const body = vehicle === 'police' ? '#dfe7f2' : vehicle === 'taxi' ? '#fbbf24' : color;
+    wheels(c, [[-13, Wd / 2 + 1], [-13, -Wd / 2 - 1], [13, Wd / 2 + 1], [13, -Wd / 2 - 1]]);
+    c.fillStyle = body;
+    c.beginPath(); c.roundRect(-L / 2, -Wd / 2, L, Wd, 8); c.fill();
+    // glass / roof
+    c.fillStyle = 'rgba(8,10,14,0.5)';
+    c.beginPath(); c.roundRect(-L * 0.18, -Wd / 2 + 3, L * 0.38, Wd - 6, 4); c.fill();
+    if (vehicle === 'police') {
+      const flash = Math.floor(sim.t * 5) % 2 === 0;
+      c.fillStyle = flash ? '#f87171' : '#58a6ff';
+      c.shadowColor = c.fillStyle; c.shadowBlur = 8;
+      c.fillRect(-4, -3, 4, 6);
+      c.fillStyle = flash ? '#58a6ff' : '#f87171';
+      c.shadowColor = c.fillStyle;
+      c.fillRect(0, -3, 4, 6);
+      c.shadowBlur = 0;
+    }
+    if (vehicle === 'taxi') {
+      c.fillStyle = dark;
+      for (let i = -2; i <= 2; i++) if (i % 2 === 0) c.fillRect(i * 7 - 2, -Wd / 2 + 1, 4, 3);
+      c.fillStyle = dark; c.fillRect(-5, -2.5, 10, 5);
+    }
+    lights(c, L);
+  }
+  c.restore();
+
+  function wheels(c, pos, r = 2.6) {
+    c.fillStyle = dark;
+    for (const [wx, wy] of pos) { c.beginPath(); c.roundRect(wx - 4, wy - r, 8, r * 2, 2); c.fill(); }
+  }
+  function lights(c, L) {
+    c.fillStyle = 'rgba(255,247,214,0.95)';
+    c.beginPath(); c.arc(L / 2 - 1.5, -6, 1.8, 0, 7); c.arc(L / 2 - 1.5, 6, 1.8, 0, 7); c.fill();
+    c.fillStyle = 'rgba(248,113,113,0.9)';
+    c.fillRect(-L / 2, -7, 2.5, 4); c.fillRect(-L / 2, 3, 2.5, 4);
+  }
+}
+
+function drawCar(car) {
+  const x = carX(car);
+  const y = geo.laneY(car.lane) + car.offY + Math.sin(sim.t * 3 + car.wobble) * 0.8;
+  const dim = sim.filter !== 'all' && !car.tags.includes(sim.filter);
+  const alpha = car.alpha * (dim ? 0.13 : 1);
+  const burning = car.state === 'burning';
+
+  // burning cars char + emit particles
+  if (burning) {
+    for (let i = 0; i < 2; i++) {
+      sim.particles.push({ x: x + rand(-14, 14), y: y + rand(-6, 6), vx: rand(-8, 8) - car.dir * 30, vy: rand(-46, -16), r: rand(2.5, 5.5), life: rand(0.35, 0.6), max: 0.6, type: 'flame' });
+    }
+    if (Math.random() < 0.5) sim.particles.push({ x, y: y - 6, vx: rand(-6, 6), vy: rand(-30, -14), r: rand(4, 8), life: rand(0.9, 1.5), max: 1.5, type: 'smoke' });
+  }
+
+  drawVehicle(ctx, car.vehicle, burning ? '#3d2f2a' : car.color, x, y, car.dir, { alpha, rot: car.rot });
+
+  // selection ring
+  if (car.pktNo && car.pktNo === sim.selectedNo && car.state !== 'gone') {
+    ctx.save(); ctx.globalAlpha = 0.9;
+    ctx.strokeStyle = '#e6edf3'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+    ctx.lineDashOffset = -sim.t * 24;
+    ctx.beginPath(); ctx.ellipse(x, y, 36, 20, 0, 0, 7); ctx.stroke();
+    ctx.restore();
+  }
+
+  // label
+  if (!burning && car.label) {
+    ctx.save(); ctx.globalAlpha = alpha;
+    ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+    const ly = car.lane < 2 ? y - 22 : y + 28;
+    if (car.isRetx) {
+      ctx.fillStyle = '#f87171';
+      ctx.fillText('RETX ' + car.label, x, ly);
+    } else {
+      ctx.fillStyle = car.color;
+      ctx.fillText(car.label, x, ly);
+    }
+    ctx.restore();
+  }
+
+  // store hitbox for click detection
+  car.hit = { x0: x - 40, x1: x + 40, y0: y - 18, y1: y + 18 };
+}
+
+function drawParticles(dt) {
+  for (const p of sim.particles) {
+    p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    const k = Math.max(p.life / p.max, 0);
+    if (p.type === 'flame') {
+      ctx.globalAlpha = k;
+      ctx.fillStyle = k > 0.55 ? '#ffd166' : k > 0.3 ? '#fb923c' : '#ef4444';
+    } else {
+      ctx.globalAlpha = k * 0.35;
+      ctx.fillStyle = '#9aa4b2';
+    }
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (p.type === 'smoke' ? (2 - k) : k + 0.4), 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  sim.particles = sim.particles.filter(p => p.life > 0);
+}
+
+function drawFloats(dt) {
+  ctx.textAlign = 'center'; ctx.font = '700 11px "JetBrains Mono", monospace';
+  for (const f of sim.floats) {
+    f.life -= dt; f.y -= 18 * dt;
+    ctx.globalAlpha = Math.max(f.life / f.max, 0);
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.text, f.x, f.y);
+  }
+  ctx.globalAlpha = 1;
+  sim.floats = sim.floats.filter(f => f.life > 0);
+}
+
+/* ============================== main loop ============================== */
+let lastTs = performance.now();
+function frame(ts) {
+  const dt = Math.min((ts - lastTs) / 1000, 0.05);
+  lastTs = ts;
+
+  if (sim.running) {
+    sim.t += dt;
+
+    // ambient traffic
+    sim.spawnAcc += dt * (0.04 + (sim.traffic / 100) * 0.6);
+    if (sim.spawnAcc >= 1) { sim.spawnAcc = 0; runRandomScenario(); }
+
+    // scheduled events (cancel chain if the packet they depend on burned)
+    sim.events = sim.events.filter(ev => {
+      if (ev.t > sim.t) return true;
+      if (!(ev.depCar && ev.depCar.lostFinal)) ev.fn();
+      return false;
+    });
+
+    // cars
+    for (const car of sim.cars) {
+      if (car.state === 'driving') {
+        car.p += (car.speed * sim.speedMul * dt) / geo.len;
+        if (car.p >= car.burnAt) {
+          car.state = 'burning';
+        } else if (car.p >= car.maxP) {
+          car.state = 'gone';
+          carArrived(car);
+        }
+      } else if (car.state === 'burning') {
+        car.burnT += dt;
+        const k = Math.min(car.burnT / 1.7, 1);
+        car.p += (car.speed * sim.speedMul * dt * (1 - k)) / geo.len; // decelerating
+        // veer to the outer shoulder and spin out
+        const shoulder = car.lane < 2 ? -(geo.laneH * (car.lane + 1.6)) : geo.laneH * (4 - car.lane + 0.6);
+        car.offY = shoulder * k * 0.55;
+        car.rot = k * rand(0.5, 0.62);
+        car.alpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
+        if (k >= 1) { car.state = 'gone'; carLost(car); }
+      }
+    }
+    sim.cars = sim.cars.filter(c => c.state !== 'gone');
+  }
+
+  drawScene();
+  for (const car of sim.cars) drawCar(car);
+  drawParticles(sim.running ? dt : 0);
+  drawFloats(sim.running ? dt : 0);
+
+  if ((frame.n = (frame.n || 0) + 1) % 12 === 0) refreshStats();
+  requestAnimationFrame(frame);
+}
+
+function refreshStats() {
+  $('stCaptured').textContent = sim.stats.captured;
+  $('stDelivered').textContent = sim.stats.delivered;
+  $('stLost').textContent = sim.stats.lost;
+  $('stRetx').textContent = sim.stats.retx;
+  $('simClock').textContent = 't = ' + sim.t.toFixed(1) + 's';
+}
+
+/* ---------- canvas interaction ---------- */
+cv.addEventListener('click', e => {
+  const r = cv.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  // topmost car wins
+  for (let i = sim.cars.length - 1; i >= 0; i--) {
+    const c = sim.cars[i];
+    if (c.hit && x >= c.hit.x0 && x <= c.hit.x1 && y >= c.hit.y0 && y <= c.hit.y1 && c.pktNo) {
+      selectPacket(c.pktNo, false);
+      return;
+    }
+  }
+});
+
+/* ---------- controls ---------- */
+$('btnPause').addEventListener('click', () => {
+  sim.running = !sim.running;
+  $('btnPause').textContent = sim.running ? '❚❚ Pause' : '▶ Resume';
+});
+$('ctlTraffic').addEventListener('input', e => { sim.traffic = +e.target.value; $('valTraffic').textContent = e.target.value + '%'; });
+$('ctlLoss').addEventListener('input', e => { sim.lossPct = +e.target.value; $('valLoss').textContent = e.target.value + '%'; });
+$('ctlSpeed').addEventListener('input', e => { sim.speedMul = +e.target.value / 100; $('valSpeed').textContent = (+e.target.value / 100).toFixed(1) + '×'; });
+
+/* ============================== legend ============================== */
+const LEGEND = [
+  { proto: 'tcp', name: 'TCP — the reliable sedan', desc: 'The careful commuter. Sets up a connection first (the handshake convoy), numbers every segment, and if one burns it sends another. Web, email, SSH — anything that must arrive intact rides TCP.', ex: 'Loading a web page, file downloads', filter: 'tcp' },
+  { proto: 'udp', name: 'UDP — the no-helmet motorcycle', desc: 'Fast, light, zero paperwork. No handshake, no delivery receipt — if it crashes, nobody resends it. Perfect when speed beats perfection.', ex: 'Video calls, gaming, live streams', filter: 'udp' },
+  { proto: 'icmp', name: 'ICMP — the highway patrol', desc: 'Doesn\'t carry your data at all — it carries messages about the network itself: "host unreachable", "TTL exceeded", and the famous echo request/reply.', ex: 'ping, traceroute, error reporting', filter: 'icmp' },
+  { proto: 'dns', name: 'DNS — the taxi that knows addresses', desc: 'You say "google.com", DNS drives off and comes back with "142.250.72.14". Almost every connection starts with this little yellow round-trip (it rides on UDP port 53).', ex: 'Every time you type a URL', filter: 'dns' },
+  { proto: 'http', name: 'HTTP — the cargo truck', desc: 'The big rig actually hauling your web page: HTML, images, video. Rides on top of TCP, so a lost truck always gets re-sent. Plain HTTP cargo is readable by anyone on the road.', ex: 'GET /index.html → 200 OK', filter: 'http' },
+  { proto: 'tls', name: 'HTTPS/TLS — the armored truck', desc: 'Same cargo truck, but the trailer is sealed and encrypted. Wireshark can see who you\'re talking to, but the cargo is unreadable. The S in HTTPS.', ex: 'Banking, logins… most of the web now', filter: 'tls' },
+  { proto: 'ssh', name: 'SSH — the tinted-window sedan', desc: 'An encrypted remote-control session to another machine, on TCP port 22. You\'ll live in SSH when you start configuring real Cisco gear.', ex: 'ssh admin@router1', filter: 'ssh' },
+];
+
+function buildLegend() {
+  const grid = $('legendGrid');
+  for (const item of LEGEND) {
+    const card = document.createElement('div');
+    card.className = 'ph-veh-card';
+    const mini = document.createElement('canvas');
+    mini.width = 140; mini.height = 52;
+    mini.style.width = '140px'; mini.style.height = '52px';
+    card.appendChild(mini);
+    card.insertAdjacentHTML('beforeend',
+      `<h3 style="color:${PROTO[item.proto].color}">${item.name}</h3><p>${item.desc}</p>` +
+      `<div class="meta">Real life: ${item.ex} · Wireshark filter: <code>${item.filter}</code></div>`);
+    grid.appendChild(card);
+    const mc = mini.getContext('2d');
+    drawVehicle(mc, PROTO[item.proto].vehicle, PROTO[item.proto].color, 70, 27, 1);
+  }
+}
+buildLegend();
+
+/* ============================== terminal ============================== */
+const termOut = $('termOut');
+const termIn = $('termIn');
+const termPrompt = $('termPrompt');
+let termBusy = false;
+const history = [];
+let histIdx = -1;
+
+function out(text = '', cls = '') {
+  const ln = document.createElement('div');
+  ln.className = 'ln' + (cls ? ' ' + cls : '');
+  ln.textContent = text;
+  termOut.appendChild(ln);
+  termOut.scrollTop = termOut.scrollHeight;
+  return ln;
+}
+
+const msFromSecs = secs => (secs * 9 + rand(1, 6)).toFixed(1); // sim seconds → believable ms
+
+function resolveName(host) {
+  // returns Promise<ip|null>, driving DNS taxis on the highway
+  return new Promise(async resolve => {
+    if (isIP(host)) return resolve(host);
+    const ip = HOSTS[host.toLowerCase()];
+    const sport = EPHEMERAL();
+    const res = await sendPacket({ proto: 'dns', tags: ['udp', 'dns'], dir: 1, label: 'DNS ?', info: `Standard query A ${host}`, meta: { app: 'dnsq', host, sport, dport: 53, dst: '8.8.8.8' } });
+    if (!res.arrived) {
+      out(';; lost the first DNS query (UDP — no retransmission). Retrying…', 'dim');
+      const retry = await sendPacket({ proto: 'dns', tags: ['udp', 'dns'], dir: 1, label: 'DNS ?', info: `Standard query A ${host} (retry)`, meta: { app: 'dnsq', host, sport, dport: 53, dst: '8.8.8.8' } });
+      if (!retry.arrived) { out(`;; connection timed out; no servers could be reached`, 'err'); return resolve(null); }
+    }
+    if (!ip) {
+      await sendPacket({ proto: 'dns', tags: ['udp', 'dns'], dir: -1, label: 'DNS ✗', info: `Standard query response, No such name (NXDOMAIN) ${host}`, meta: { app: 'nx', host, sport: 53, dport: sport, src: '8.8.8.8' }, noLoss: true });
+      return resolve(undefined); // resolved, but NXDOMAIN
+    }
+    const back = await sendPacket({ proto: 'dns', tags: ['udp', 'dns'], dir: -1, label: 'DNS ✓', info: `Standard query response A ${host} → ${ip}`, meta: { app: 'dnsr', host, ip, sport: 53, dport: sport, src: '8.8.8.8' } });
+    resolve(back.arrived ? ip : null);
+  });
+}
+
+const CMDS = {
+  help() {
+    out('Available commands — each one sends real cars onto the highway above:', 'accent');
+    out('  ping <host>         ICMP echo — police cars out, replies back (try with packet loss!)');
+    out('  nslookup <host>     DNS lookup — sends the yellow taxi to ask for an IP');
+    out('  traceroute <host>   maps the route hop by hop using expiring TTLs');
+    out('  ssh <user@host>     TCP handshake + encrypted session (watch it survive loss)');
+    out('  curl <host>         HTTP GET — sends the cargo truck for a web page');
+    out('  ifconfig            show this machine\'s network config');
+    out('  clear               wipe the terminal');
+    out('');
+    out('Known hosts: ' + Object.keys(HOSTS).filter(h => !h.includes('www') && h !== 'lab-server').join(', '), 'dim');
+  },
+
+  clear() { termOut.innerHTML = ''; },
+  whoami() { out('student'); },
+  exit() { out('Nice try — this terminal is part of the page 😄', 'dim'); },
+  sudo() { out('student is not in the sudoers file. This incident will be reported.', 'err'); },
+
+  ifconfig() {
+    out('eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500');
+    out('      inet ' + MY_IP + '  netmask 255.255.255.0  broadcast 192.168.1.255');
+    out('      ether ' + MY_MAC + '  (your car\'s license plate on the local road)');
+    out('      gateway 192.168.1.1  — every car leaving this page passes through it', 'dim');
+  },
+
+  async ping(args) {
+    const host = args[0];
+    if (!host) return out('usage: ping <host>   e.g. ping 8.8.8.8', 'err');
+    let ip = host;
+    if (!isIP(host)) {
+      out(`Resolving ${host}…`, 'dim');
+      ip = await resolveName(host);
+      if (ip === undefined) return out(`ping: cannot resolve ${host}: Unknown host`, 'err');
+      if (ip === null) return out(`ping: cannot resolve ${host}: DNS timed out`, 'err');
+    }
+    out(`PING ${host} (${ip}): 56 data bytes`);
+    const N = 4;
+    let sent = 0, recv = 0; const times = [];
+    const chains = [];
+    for (let seq = 1; seq <= N; seq++) {
+      sent++;
+      const chain = (async s => {
+        const t0 = sim.t;
+        const req = await sendPacket({ proto: 'icmp', dir: 1, label: 'ICMP →', info: `Echo (ping) request  seq=${s}`, meta: { icmp: 'req', dst: ip } });
+        if (!req.arrived) return out(`Request timeout for icmp_seq ${s}   🔥 (your request burned)`, 'err');
+        const rep = await sendPacket({ proto: 'icmp', dir: -1, label: 'ICMP ←', info: `Echo (ping) reply    seq=${s}`, meta: { icmp: 'rep', src: ip } });
+        if (!rep.arrived) return out(`Request timeout for icmp_seq ${s}   🔥 (the reply burned on the way back)`, 'err');
+        const ms = msFromSecs(sim.t - t0);
+        recv++; times.push(+ms);
+        out(`64 bytes from ${ip}: icmp_seq=${s} ttl=57 time=${ms} ms`);
+      })(seq);
+      chains.push(chain);
+      if (seq < N) await sleep(1100);
+    }
+    await Promise.all(chains);
+    out('');
+    out(`--- ${host} ping statistics ---`);
+    const lossP = Math.round(((sent - recv) / sent) * 100);
+    out(`${sent} packets transmitted, ${recv} packets received, ${lossP}% packet loss`, lossP > 0 ? 'err' : 'ok');
+    if (times.length) {
+      const mn = Math.min(...times).toFixed(1), mx = Math.max(...times).toFixed(1);
+      const avg = (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1);
+      out(`round-trip min/avg/max = ${mn}/${avg}/${mx} ms`);
+    }
+    if (lossP > 0) out('💡 ICMP has no retransmission — a lost ping is just lost. TCP would have re-sent it.', 'dim');
+  },
+
+  async nslookup(args) {
+    const host = args[0];
+    if (!host) return out('usage: nslookup <host>', 'err');
+    out('Server:\t\t8.8.8.8');
+    out('Address:\t8.8.8.8#53');
+    out('');
+    if (isIP(host)) {
+      const name = RDNS[host];
+      out(name ? `${host.split('.').reverse().join('.')}.in-addr.arpa\tname = ${name}.` : `** server can't find ${host}: NXDOMAIN`, name ? '' : 'err');
+      return;
+    }
+    const ip = await resolveName(host);
+    if (ip === undefined) { out(`** server can't find ${host}: NXDOMAIN`, 'err'); out('💡 NXDOMAIN = the DNS server answered, but that name doesn\'t exist.', 'dim'); }
+    else if (ip === null) out(';; DNS request timed out', 'err');
+    else { out('Non-authoritative answer:', 'dim'); out(`Name:\t${host}`); out(`Address: ${ip}`, 'ok'); }
+  },
+
+  async traceroute(args) {
+    const host = args[0];
+    if (!host) return out('usage: traceroute <host>', 'err');
+    let ip = host;
+    if (!isIP(host)) {
+      ip = await resolveName(host);
+      if (!ip) return out(`traceroute: unknown host ${host}`, 'err');
+    }
+    const hops = [
+      ['_gateway (192.168.1.1)', 'your home router'],
+      ['100.64.12.1 (ISP edge)', 'your ISP'],
+      ['72.14.222.33 (core)', 'an internet backbone router'],
+      [`${host}${host !== ip ? ' (' + ip + ')' : ''}`, 'destination'],
+    ];
+    out(`traceroute to ${host} (${ip}), ${hops.length} hops max, 60 byte packets`);
+    for (let h = 1; h <= hops.length; h++) {
+      const frac = h / hops.length;
+      const last = h === hops.length;
+      const t0 = sim.t;
+      // probe with TTL=h drives only part of the way, then expires
+      const probe = await sendPacket({ proto: 'icmp', dir: 1, maxP: frac, label: `TTL=${h}`, info: `Echo request, TTL=${h} (will expire at hop ${h})`, meta: { icmp: 'req', dst: ip } });
+      if (!probe.arrived) { out(` ${h}  * * *   🔥 probe lost`, 'err'); continue; }
+      const back = await sendPacket({ proto: 'icmp', dir: -1, startP: 1 - frac, label: last ? 'ICMP ←' : 'TTL exceeded', info: last ? 'Echo (ping) reply' : `Time-to-live exceeded (from hop ${h})`, meta: { icmp: last ? 'rep' : 'ttl', src: ip } });
+      if (!back.arrived) { out(` ${h}  * * *   🔥 reply lost`, 'err'); continue; }
+      const base = (sim.t - t0) * 9;
+      out(` ${h}  ${hops[h - 1][0]}  ${(base + rand(0, 3)).toFixed(1)} ms  ${(base + rand(0, 3)).toFixed(1)} ms  ${(base + rand(0, 3)).toFixed(1)} ms   ← ${hops[h - 1][1]}`, last ? 'ok' : '');
+    }
+    out('💡 Each row = one router. The probe car drives further each time before its TTL expires and a "Time Exceeded" patrol car is sent back.', 'dim');
+  },
+
+  async ssh(args) {
+    let target = args[0];
+    if (!target) return out('usage: ssh <user@host>   e.g. ssh admin@10.0.0.5', 'err');
+    let user = 'student';
+    if (target.includes('@')) [user, target] = target.split('@');
+    let ip = target;
+    if (!isIP(target)) {
+      ip = await resolveName(target);
+      if (!ip) return out(`ssh: Could not resolve hostname ${target}`, 'err');
+    }
+    const sport = EPHEMERAL();
+    out(`Connecting to ${ip} port 22…`, 'dim');
+    const onRetx = () => out('  (segment lost 🔥 — TCP retransmitted it automatically, the connection just continues)', 'dim');
+
+    const syn = await sendPacket({ proto: 'tcp', dir: 1, label: 'SYN', info: `${sport} → 22 [SYN] Seq=0`, meta: { flags: 'SYN', sport, dport: 22, dst: ip }, onRetx });
+    if (!syn.arrived) return out(`ssh: connect to host ${ip} port 22: Connection timed out`, 'err');
+    const synack = await sendPacket({ proto: 'tcp', dir: -1, label: 'SYN-ACK', info: `22 → ${sport} [SYN, ACK]`, meta: { flags: 'SYN, ACK', sport: 22, dport: sport, src: ip }, onRetx });
+    if (!synack.arrived) return out(`ssh: connect to host ${ip} port 22: Connection timed out`, 'err');
+    await sendPacket({ proto: 'tcp', dir: 1, label: 'ACK', info: `${sport} → 22 [ACK] — handshake complete 🤝`, meta: { flags: 'ACK', sport, dport: 22, dst: ip }, onRetx });
+    out('Handshake complete — SYN → SYN-ACK → ACK convoy made it. Connection established.', 'ok');
+
+    await sendPacket({ proto: 'ssh', tags: ['tcp', 'ssh'], dir: -1, label: 'SSH', info: 'Server banner: SSH-2.0-OpenSSH_9.6', meta: { app: 'ssh', sport: 22, dport: sport, src: ip }, onRetx });
+    out('Remote banner: SSH-2.0-OpenSSH_9.6');
+    await sendPacket({ proto: 'ssh', tags: ['tcp', 'ssh'], dir: 1, label: 'SSH 🔒', info: 'Key exchange + encrypted channel', meta: { app: 'ssh', sport, dport: 22, dst: ip }, onRetx });
+    out(`${user}@${ip}'s password: ••••••••`, 'dim');
+    await sleep(500);
+    await sendPacket({ proto: 'ssh', tags: ['tcp', 'ssh'], dir: -1, label: 'SSH 🔒', info: 'Encrypted session data', meta: { app: 'ssh', sport: 22, dport: sport, src: ip }, onRetx });
+    out('');
+    out(`Welcome to ${RDNS[ip] || target} (Ubuntu 22.04 LTS)`, 'ok');
+    out(`Last login: Tue Jun  9 21:42:07 2026 from ${MY_IP}`);
+    out(`${user}@${(RDNS[ip] || target).split('.')[0]}:~$ exit`, 'dim');
+    out(`Connection to ${ip} closed.  (simulated session)`);
+    out('💡 Notice: even with packet loss, SSH never "times out" mid-handshake like ping does — TCP retransmits burned cars.', 'dim');
+  },
+
+  async curl(args) {
+    let host = (args[0] || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+    if (!host) return out('usage: curl <host>   e.g. curl jiglo.ca', 'err');
+    let ip = host;
+    if (!isIP(host)) {
+      ip = await resolveName(host);
+      if (!ip) return out(`curl: (6) Could not resolve host: ${host}`, 'err');
+    }
+    const sport = EPHEMERAL();
+    const onRetx = () => out('  (lost segment retransmitted by TCP 🔁)', 'dim');
+    out(`*   Trying ${ip}:80…`, 'dim');
+    const syn = await sendPacket({ proto: 'tcp', dir: 1, label: 'SYN', info: `${sport} → 80 [SYN]`, meta: { flags: 'SYN', sport, dport: 80, dst: ip, host }, onRetx });
+    if (!syn.arrived) return out(`curl: (28) Failed to connect to ${host}: timed out`, 'err');
+    await sendPacket({ proto: 'tcp', dir: -1, label: 'SYN-ACK', info: `80 → ${sport} [SYN, ACK]`, meta: { flags: 'SYN, ACK', sport: 80, dport: sport, src: ip, host }, onRetx });
+    await sendPacket({ proto: 'tcp', dir: 1, label: 'ACK', info: `${sport} → 80 [ACK]`, meta: { flags: 'ACK', sport, dport: 80, dst: ip, host }, onRetx });
+    out(`* Connected to ${host} (${ip}) port 80`, 'dim');
+    await sendPacket({ proto: 'http', tags: ['tcp', 'http'], dir: 1, label: 'HTTP GET', info: `GET / HTTP/1.1  Host: ${host}`, meta: { app: 'httpq', host, sport, dport: 80, dst: ip }, onRetx });
+    out(`> GET / HTTP/1.1`);
+    out(`> Host: ${host}`);
+    out('>');
+    await sendPacket({ proto: 'http', tags: ['tcp', 'http'], dir: -1, label: 'HTTP 200', info: 'HTTP/1.1 200 OK  (text/html)', meta: { app: 'httpr', host, sport: 80, dport: sport, src: ip }, onRetx });
+    out('< HTTP/1.1 200 OK', 'ok');
+    out('< Content-Type: text/html; charset=utf-8');
+    out('< Server: highway/1.0');
+    out('<');
+    out(`<html><body><h1>Hello from the other side of the highway 🛣️</h1></body></html>`);
+  },
+};
+CMDS['dig'] = CMDS.nslookup;
+CMDS['ip'] = CMDS.ifconfig;
+CMDS['tracert'] = CMDS.traceroute;
+
+async function runCommand(line) {
+  out('student@ph:~$ ' + line, 'cmd');
+  const [cmd, ...args] = line.trim().split(/\s+/);
+  const fn = CMDS[cmd.toLowerCase()];
+  termBusy = true;
+  termPrompt.style.opacity = '0.3';
+  termIn.disabled = true;
+  try {
+    if (fn) await fn(args);
+    else out(`zsh: command not found: ${cmd} — type 'help'`, 'err');
+  } catch (err) {
+    out('something went sideways: ' + err.message, 'err');
+  }
+  out('');
+  termBusy = false;
+  termPrompt.style.opacity = '1';
+  termIn.disabled = false;
+  termIn.focus({ preventScroll: true });
+}
+
+$('termForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const line = termIn.value.trim();
+  termIn.value = '';
+  if (!line || termBusy) return;
+  history.push(line); histIdx = history.length;
+  runCommand(line);
+});
+termIn.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp') { e.preventDefault(); if (histIdx > 0) termIn.value = history[--histIdx] || ''; }
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (histIdx < history.length) termIn.value = history[++histIdx] || ''; }
+});
+termOut.addEventListener('click', () => termIn.focus({ preventScroll: true }));
+document.querySelectorAll('.ph-quick .ph-chip').forEach(b => b.addEventListener('click', () => {
+  if (!termBusy) runCommand(b.dataset.cmd);
+}));
+
+/* greeting */
+out('Packet Highway terminal — every command here sends real cars onto the highway above. ', 'accent');
+out("Type 'help', or click one of the suggestions below. Tip: raise the packet-loss slider first 😈", 'dim');
+out('');
+
+/* ============================== go ============================== */
+// a welcoming burst of traffic so the road is never empty on load
+scenarioWebLoad();
+setTimeout(scenarioPing, 600);
+requestAnimationFrame(ts => { lastTs = ts; requestAnimationFrame(frame); });
+
+})();
+</script>
+</body>
+</html>
