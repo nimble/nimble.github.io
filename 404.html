@@ -1,27 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>BROKEN LINK</title>
-	<meta name="description" content="The 'Broken Links' page for Jona.">
-	<meta name="keywords" content="Jona, Broken Links">
-	<meta name="author" content="Jona">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
-	<link rel="stylesheet" href="/css/style.css">
-
+  <meta charset="UTF-8" />
+  <title>Whoops | Jona</title>
+  <meta name="description" content="This page doesn’t exist." />
+  <meta name="author" content="Jona" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4a0c1d" />
+  <meta property="og:title" content="Whoops | Jona" />
+  <meta property="og:description" content="This page doesn’t exist." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jiglo.ca/pages/404.html" />
+  <meta property="og:image" content="https://jiglo.ca/images/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/images/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/images/icon-180.png" />
+  <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css?v=1" />
+  <script src="/js/cloth.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-1RMRF0MZMG");
+  </script>
 </head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-1RMRF0MZMG');
-</script>
-
 <body>
-    <a class="back-link" href="/" onclick="if(history.length>1){history.back();return false;}">Back</a>
-    <h1 style="text-align:center">Whoops, you found a page that doesn't exist. Sorry about that!</h1>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Jona, front page">Jona <span lang="pa">ਜੋਨਾ</span></a>
+  <a href="#pages">Pages</a>
+</header>
+<canvas class="band" data-word="lost" data-silk="rani vermilion" aria-hidden="true"></canvas>
+<main id="main" class="page">
+  <div class="wrap">
+    <div class="title">
+      <img src="/images/stitch/lost.svg" alt="" width="170" height="170" />
+      <h1 class="silk">Whoops.</h1>
+    </div>
+    <p class="lead">You found a page that doesn’t exist. Sorry about that!</p>
+    <p class="after"><a class="btn" href="/">Go to the front page</a></p>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  <hr class="seam" />
+  <nav id="pages" aria-label="Pages">
+    <h2>Pages</h2>
+    <ul>
+      <li><a href="/">Front page</a></li>
+      <li><a href="/pages/quotes.html">Quotes</a></li>
+      <li><a href="/pages/packet-highway.html">Packet Highway</a></li>
+      <li><a href="/pages/videos.html">Videos</a></li>
+      <li><a href="/pages/usefullinks.html">Useful links</a></li>
+      <li><a href="/pages/motivation.html">Motivation</a></li>
+      <li><a href="/pages/anime.html">Anime</a></li>
+      <li><a href="/pages/gym.html">Gym</a></li>
+      <li><a href="/pages/anxiety.html">Anxiety</a></li>
+      <li><a href="/pages/books.html">Books</a></li>
+      <li><a href="/pages/timeline.html">Timeline</a></li>
+    </ul>
+  </nav>
+  <p>The border up top spells “lost” in binary. Bright silk is 1, plain is 0.</p>
+  <p>© 2026 Jona</p>
+</footer>
 </body>
+</html>
