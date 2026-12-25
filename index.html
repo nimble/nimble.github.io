@@ -6,9 +6,9 @@
   <meta name="description" content="The personal &#x27;about me&#x27; page for Jona." />
   <meta name="author" content="Jona" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0e1116" />
+  <meta name="theme-color" content="#95afaf" />
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=3" />
+  <link rel="stylesheet" href="/css/style.css?v=4" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
   <script>
@@ -18,10 +18,15 @@
     gtag("config", "G-1RMRF0MZMG");
   </script>
 </head>
-<body>
+<body class="home">
+  <header class="hero">
+    <picture>
+      <source media="(max-width: 719px)" srcset="/images/gladiator-tall.webp" width="1200" height="1500">
+      <img src="/images/gladiator.webp" width="2400" height="1200" alt="A gladiator in black and gold armour, his gold cape in the wind, under a smoky grey-green sky" fetchpriority="high">
+    </picture>
+    <h1><span>La Crème</span> <span>De La Crème.</span></h1>
+  </header>
   <main class="page">
-    <h1>La Crème De La Crème.</h1>
-    <hr>
     <div class="intro">
       <p>Hi, my name is Jona. I'm currently working as an Analytics &amp; Automation Developer at Sun Life.</p>
       <p>In my spare time I'm working out, reading books or learning new things :) Lately that's making beats, learning Punjabi and studying networking.</p>
