@@ -3,23 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <title>Jona</title>
-  <meta name="description" content="The personal site of Jona: a beat you can play, quotes, network packets as cars, and whatever else I’m into." />
+  <meta name="description" content="The personal &#x27;about me&#x27; page for Jona." />
   <meta name="author" content="Jona" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4a0c1d" />
-  <meta property="og:title" content="Jona" />
-  <meta property="og:description" content="The personal site of Jona: a beat you can play, quotes, network packets as cars, and whatever else I’m into." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jiglo.ca/" />
-  <meta property="og:image" content="https://jiglo.ca/images/share.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/images/favicon.ico" sizes="32x32" />
-  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/images/icon-180.png" />
-  <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/style.css?v=1" />
-  <script src="/js/cloth.js?v=1" defer></script>
-  <script src="/js/beat.js?v=1" defer></script>
+  <meta name="theme-color" content="#0e1116" />
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+  <link rel="stylesheet" href="/css/style.css?v=3" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
   <script>
@@ -30,228 +19,60 @@
   </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top wrap">
-  <a class="mark" href="/" aria-label="Jona, front page">Jona <span lang="pa">ਜੋਨਾ</span></a>
-  <a href="#pages">Pages</a>
-</header>
-<main id="main">
-  <div class="hero">
-    <div class="wrap"><h1 class="silk">La Crème De La Crème.</h1></div>
-    <!-- the beat: see js/beat.js -->
-    <div class="loom" id="loom">
-      <canvas aria-hidden="true"></canvas>
-      <div class="cells" role="group" aria-label="Beat, sixteen steps from left to right"></div>
+  <main class="page">
+    <h1>La Crème De La Crème.</h1>
+    <hr>
+    <div class="intro">
+      <p>Hi, my name is Jona. I'm currently working as an Analytics &amp; Automation Developer at Sun Life.</p>
+      <p>In my spare time I'm working out, reading books or learning new things :) Lately that's making beats, learning Punjabi and studying networking.</p>
+      <p>Also, I'm trying to continuously update this site and add more content to it which might be resourceful not only to myself but others too. If you notice anything broken or would like to add something feel free to do so!</p>
     </div>
-    <div class="wrap desk">
-      <div>
-        <button class="btn" type="button" id="play">Play</button>
-        <button class="btn quiet" type="button" id="shuffle">Shuffle</button>
-        <button class="btn quiet" type="button" id="clear">Clear</button>
-      </div>
-      <p>I make beats, so my front page is one. Every diamond is a sound: tap to stitch it in, tap again to pull it out. Top to bottom it’s hi-hat, clap, tumbi (that one-string twang) and 808.</p>
-    </div>
-  </div>
 
-  <div class="wrap me">
-    <div class="words">
-      <p>Hi, my name is Jona, currently working as an Analytics &amp; Automation Developer at Sun Life.</p>
-      <p>In my spare time I’m working out, reading books or learning new things :) Lately that’s making beats, learning Punjabi, and finding out how networks really work.</p>
-      <p>Also, I’m trying to continuously update this site and add more content to it which might be resourceful not only to myself but others too. If you notice anything broken or would like to add something, feel free to do so!</p>
-    </div>
-    <div class="lists">
-      <section>
-        <h2>Contact me</h2>
-        <ul>
-          <li><a href="mailto:jona@jiglo.ca">jona@jiglo.ca</a></li>
-          <li><a href="https://discord.com/users/848608911022882856">Discord</a></li>
-          <li><a href="https://x.com/JonaSahota">X (Twitter)</a></li>
-          <li><a href="https://github.com/nimble">GitHub</a></li>
-        </ul>
-      </section>
-      <section>
-        <h2>Projects</h2>
-        <ul>
-          <li><a href="/pages/packet-highway.html">Packet Highway</a></li>
-          <li><a href="https://github.com/nimble/Solar-System">Solar System</a></li>
-          <li><a href="https://github.com/nimble/FlappyBird">Flappy Bird</a></li>
-          <li><a href="https://github.com/nimble/Blueprint">Blueprint</a></li>
-        </ul>
-      </section>
-      <section class="rani">
-        <h2>To do</h2>
-        <!-- change "open" to "full" when one is done -->
-        <ul>
-          <li class="open">LeetCode</li>
-          <li class="open">Vim documentation</li>
-        </ul>
-      </section>
-    </div>
-  </div>
-
-  <section class="today" aria-labelledby="today">
-    <div class="wrap">
-      <h2 id="today">Today’s line</h2>
-      <blockquote id="line">There are no sad endings for those who trust in God.</blockquote>
-      <p id="line-by">Mini Ocular @miniocular</p>
-      <p><a id="line-to" href="/pages/quotes.html">See it with the other 158</a></p>
-    </div>
-  </section>
-  <script type="application/json" id="lines">
-[["wall","There are no sad endings for those who trust in God.","Mini Ocular @miniocular"],
-["outsource","you can outsource your thinking\nbut you cannot outsource your understanding","kache @yacineMTB"],
-["repeat","Repetition rewires the brain.\nRepetition rewires the brain.\nRepetition rewires the brain.","Path of Men @PathOfMen_"],
-["neverfail","So don’t be anxious about tomorrow. God will take care of your tomorrow too. Live one day at a time.","Matthew 6:34, The Living Bible"],
-["runplay","Stop telling people the game plan and just run the play.","Moad @moadghajjate"],
-["focus","Focus beats intelligence.\nConsistency beats intensity.\nAction beats intention.","Alex Hormozi @AlexHormozi"],
-["identity","Discipline is when your identity is so clear, you stop negotiating with your feelings.","Reads with Ravi @readswithravi"],
-["wantsmore","Something in me wants more. I can’t rest.","Sylvia Plath, The Unabridged Journals"],
-["magnet","i am a magnet for everything i desire","Digi @digiii"],
-["glow","nobody glows better than someone who hit rock bottom, healed and realised it was God’s plan redirecting them.","@artfuIchaos"],
-["piano","“Stop, you’re not good at it.”\n“But if I stop, I’ll never be good.”","luffy @0xluffy"],
-["potential","i’m confident about my potential like crazy, i just need time","Edison @mr_m0rale"],
-["shine","Keep Watching, I will shine again.",""],
-["anyday","Any day you could wake up and it could be your time when everything falls into place. Someone makes their fortune every day. Could be your day today!","Cole Jaczko @colejaczko"],
-["audacity","the audacity to believe in yourself with no physical evidence is literally the entire cheat code","alexei @alexeixbt"],
-["energy","Carl Jung said that one of the most destructive forces a person can carry is unused creative energy.","Aristo @aristomarinetti"],
-["watching","Greatness is often built when no one is watching.",""],
-["impossible","It’s only impossible until you do it.",""],
-["wastetime","“Wasting time” might be one of the strangest accusations we’ve ever invented. […] As if simply being alive isn’t enough to justify an afternoon.","Dkay @dkayofficial_"],
-["pain","Don’t forget the pain that made you lock in","99 Majik @99Majik"],
-["observer","When a bad thought arrives\nRemember you are the observer","Starseed @TheeStarseed"],
-["practice","Practice like you’ve never won, play like you’ve never lost.",""],
-["unshake","you seriously need to have an unshakeable belief in your ability to create your own reality.","femiiiiii. @femiiiszn"],
-["deadline","Not having a clear deadline is the most common way to waste many years.","Kevin Szabo @KevinSzabo14"],
-["create","Humans are designed to create. This is why you get depressed when all you do is consume.","Reads with Ravi @readswithravi"],
-["need","Power comes in response to a need, not a desire.",""],
-["rebuild","The best way to rebuild yourself is to go back to reading and learning.","Reads with Ravi @readswithravi"],
-["indoors","Never trust a thought that occurs to you indoors.","credited to Friedrich Nietzsche"],
-["courage","Life shrinks or expands according to one’s courage.","Anaïs Nin"],
-["curse","The curse of discipline is that every day looks the same. The curse of indiscipline is that every year does.","Hemant Mohapatra @MohapatraHemant"],
-["won","i won before, i’m gonna win again","@alani419"],
-["rilke","The purpose of life is to be defeated by greater and greater things.","credited to Rainer Maria Rilke"],
-["convinced","i’m convinced you can get good at anything if you just do it enough.","nicole alonso @_nicolealonso"],
-["start","There is no tragedy in having to start again, as long as you start again.","credited to Albert Camus"],
-["alive","this is how life feels when the only goal is to experience the beautiful miracle of being alive","spor @sporadica"],
-["glory","Scars Fade...Wounds Heal...But, Glory Lasts Forever",""],
-["lion","A lion will never eat grass, no matter how hungry he is. Be like a lion - never lower your standards because someone expects that from you.","Mindset Machine @mindsetmachine"],
-["worstcase","Get comfortable with the worst case scenario; then it becomes easy.",""],
-["justdo","POV: the moment you realize you can just do things.","Jay Yang @Jayyanginspires"],
-["momentum","Nothing keeps you busy like momentum",""],
-["nopeace","There is no peace for the man who has seen what he could become.","credited to Epictetus"],
-["lackfocus","It’s not the lack of intelligence, it’s the lack of focus that is stopping you.","Prof. Feynman @ProfFeynman"],
-["fearmind","Fear is a product of your mind and is in your control. Will you control your fear or will you let it control you?",""],
-["bored","how can you be bored when there’s a career to build, a body to transform, a mind to sharpen, and a future to chase.","elektra @elektraslaw"],
-["luckier","You can literally become luckier just by deciding that you are a lucky person who experiences lucky things.","rayane @EsotericaHQ"],
-["body","The body achieves what the mind believes.",""],
-["silence","If you want to set yourself apart from the mediocre crowd, you must learn to be comfortable sitting in silence with yourself.","Wojak Codes @wojakcodes"],
-["writing","i still strongly believe that writing is thinking. it’s a skill i hope to never give up.","lauren @poteto"],
-["coldwater","The cold water doesn’t get warmer if you jump late.","Path of Men @PathOfMen_"],
-["enjoystorms","Even enjoy the storms because the sun will shine again.",""],
-["justnew","It’s not hard, it’s just new","F. @femmenote"],
-["wounds","bro we cannot sit and stare at our wounds forever","@rynohboy"],
-["nerdy","life really does gets better when you get back into your nerdy interests","David @Justtdavid_"],
-["plan","One of the most underrated skills you can learn is the ability to ignore your mood and stick with the plan.","Reads with Ravi @readswithravi"],
-["invest","That moment you realize, God is more interested in your success than you are. And his greatest investment is you.","kat @reallKAT"],
-["whyme","I stopped asking “why me?” and started saying “watch me.”","TRU$TING @bigbrayne07"],
-["doom","Stop wasting your life by doomscrolling. You are actively destroying your health, creativity and future.","conduct|r @conductr_"],
-["secret","the big secret is that everything is actually easy. you just have to do it","kache @yacineMTB"],
-["avoid","Avoidance drains you faster than finishing your to-do list.","Book Therapy @Book_therapy223"],
-["suffer","Suffer by choice or suffer by consequence. The suffer is the same, the outcome isn’t","le.hl @0xleegenz"],
-["praying","That confidence you get after praying>>>>>>>","Big Timi @OrevaZSN"],
-["continuing","you literally just have to get really good at continuing","@jxtsummer"],
-["patterns","The highest art is the ability to see patterns others miss.","Mo Zarrin @MoZarrinsadaf"],
-["patient","Be patient.\n\nEverything difficult becomes easier with enough repetition.","Patrick Bet-David @patrickbetdavid"],
-["worknow","Don’t look back and wish you worked harder. Work now","F. @femmenote"],
-["storm","Always keep going. The storm eventually ends.","credited to Kobe Bryant"],
-["neverstop","When you stop, you stay behind so never stop.","Marlon Vera"],
-["clearmind","the most underpriced asset of the next decade is a clear mind","BOSS @thebeautyofsaas"],
-["darwin","A man who dares to waste one hour of time has not discovered the value of life.","Charles Darwin"],
-["falsedop","Avoid the false dopamine hit of telling your goals to others.","Art of Life @Art0fLife_"],
-["fear","Feel the fear & do it anyway","lily. @iridescelily"],
-["ideas","feed your mind better ideas long enough, and eventually you start becoming a different person.","LIFE @Podcastvault101"],
-["production","Get your dopamine from production, not consumption.","Justin Skycak @justinskycak"],
-["notmeant","What’s not meant for you will disappoint you a thousand times until you understand.","Word @umarfof"],
-["overthink","If you can overthink the worst, why can’t you overthink the best.","venom @venom1s"],
-["finish","Finish something. Anything. Stop researching, planning, and preparing to do the work and just do the work.","James Clear"],
-["orwell","If people cannot write well, they cannot think well; and if they cannot think well, others will do their thinking for them.","credited to George Orwell"],
-["storms","In English, we say: “Overthinking”\nBut in poetry, we say: “The storms in my head ruined the garden that my soul holds”","love drops @lovedropx"],
-["surrender","Never give up, never surrender.","George Hotz"],
-["become","You are what you have decided to become.","lily. @iridescelily"],
-["aurelius","What are you afraid of losing, when nothing in the world belongs to you.","credited to Marcus Aurelius"],
-["travel","One thing I love about traveling, is that it breaks the illusion that your current life is the only possible one.","Nathan @OIuwatosin"],
-["sleep","A good night’s sleep can make yesterday’s problems look slightly less dramatic.","@bigfaszz"],
-["hope","Your brain is powerful enough to create fear. Now imagine what it can do when it creates hope.","Deep Psychology @DeepPsycho_HQ"],
-["optimist","I am a delusional optimist and i will win","Digi @digiii"],
-["prime","never had a prime, this growth is endless","@dimvji"],
-["circus","You really gotta run a strict program or your life will be a circus","tido bling @tiido_bling"]]
-  </script>
-  <script>
-    // a new line every day, in the same order for everyone
-    (() => {
-      const lines = JSON.parse(document.getElementById('lines').textContent), d = new Date();
-      const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) - 20811;
-      const [id, text, by] = lines[((day % lines.length) + lines.length) % lines.length];
-      const line = document.getElementById('line');
-      line.textContent = text;
-      line.style.whiteSpace = 'pre-line';
-      line.classList.toggle('long', text.length > 95);
-      document.getElementById('line-by').textContent = by;
-      document.getElementById('line-by').hidden = !by;
-      document.getElementById('line-to').href = '/pages/quotes.html#q-' + id;
-    })();
-  </script>
-
-  <nav class="wrap index" id="pages" aria-labelledby="pages-h">
-    <h2 id="pages-h">Pages</h2>
+    <h2>Miscellaneous</h2>
+    <div class="pair">
     <ul>
-      <li><a href="/pages/quotes.html">
-        <img src="/images/stitch/quotes.svg" alt="" width="160" height="160" />
-        <div><strong>Quotes</strong><span>159 lines I keep coming back to. The oldest is from 2014.</span></div>
-      </a></li>
-      <li><a href="/pages/packet-highway.html">
-        <img src="/images/stitch/highway.svg" alt="" width="180" height="140" />
-        <div><strong>Packet Highway</strong><span>Network packets as cars on a road. Crash a few, then open them up like you would in Wireshark.</span></div>
-      </a></li>
-      <li><a href="/pages/videos.html">
-        <img src="/images/stitch/videos.svg" alt="" width="160" height="150" />
-        <div><strong>Videos</strong><span>Eight for when I need a push.</span></div>
-      </a></li>
-      <li><a href="/pages/usefullinks.html">
-        <img src="/images/stitch/links.svg" alt="" width="170" height="130" />
-        <div><strong>Useful links</strong><span>28 bookmarks for the terminal, Git, regex and everything around them.</span></div>
-      </a></li>
-      <li><a href="/pages/motivation.html">
-        <img src="/images/stitch/motivation.svg" alt="" width="160" height="160" />
-        <div><strong>Motivation</strong><span>Two things that made me want to be a better programmer.</span></div>
-      </a></li>
-      <li><a href="/pages/anime.html">
-        <img src="/images/stitch/anime.svg" alt="" width="160" height="160" />
-        <div><strong>Anime</strong><span>Eight I’d tell anyone to watch.</span></div>
-      </a></li>
-      <li><a href="/pages/gym.html">
-        <img src="/images/stitch/gym.svg" alt="" width="220" height="120" />
-        <div><strong>Gym</strong><span>What I’m training for.</span></div>
-      </a></li>
-      <li><a href="/pages/anxiety.html">
-        <img src="/images/stitch/anxiety.svg" alt="" width="160" height="160" />
-        <div><strong>Anxiety</strong><span>A minute of breathing, and some lines for a loud head.</span></div>
-      </a></li>
-      <li><a href="/pages/books.html">
-        <img src="/images/stitch/books.svg" alt="" width="180" height="130" />
-        <div><strong>Books</strong><span>Empty for now. Tell me what to read.</span></div>
-      </a></li>
-      <li><a href="/pages/timeline.html">
-        <img src="/images/stitch/timeline.svg" alt="" width="130" height="160" />
-        <div><strong>Timeline</strong><span>How this site got here, since the first commit in 2018.</span></div>
-      </a></li>
+      <li><a href="/pages/quotes.html">Quotes</a></li>
+      <li><a href="/pages/books.html">Books</a></li>
+      <li><a href="/pages/usefullinks.html">Useful Links</a></li>
+      <li><a href="/pages/motivation.html">Motivation</a></li>
+      <li><a href="/pages/videos.html">Videos</a></li>
     </ul>
-  </nav>
-</main>
+    <ul>
+      <li><a href="/pages/anime.html">Anime</a></li>
+      <li><a href="/pages/gym.html">Gym</a></li>
+      <li><a href="/pages/anxiety.html">Anxiety</a></li>
+      <li><a href="/pages/timeline.html">Timeline</a></li>
+      <li><a href="/pages/packet-highway.html">Packet Highway</a></li>
+    </ul>
+    </div>
 
-<footer class="foot wrap">
-  <hr class="seam" />
-  <p>© 2026 Jona</p>
-</footer>
+    <div class="pair">
+      <section>
+    <h2>Contact Me</h2>
+    <ul>
+      <li><a href="mailto:jona@jiglo.ca">jona@jiglo.ca</a></li>
+      <li><a href="https://discord.com/users/848608911022882856">Discord</a></li>
+      <li><a href="https://x.com/JonaSahota">Twitter</a></li>
+      <li><a href="https://github.com/nimble">GitHub</a></li>
+    </ul>
+      </section>
+      <section>
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="https://github.com/nimble/Solar-System">Solar System</a></li>
+      <li><a href="https://github.com/nimble/FlappyBird">Flappy Bird</a></li>
+      <li><a href="https://github.com/nimble/Blueprint">Blueprint</a></li>
+    </ul>
+      </section>
+    </div>
+
+    <h2>TODO</h2>
+    <ul>
+      <li>LeetCode</li>
+      <li>Vim Documentation</li>
+    </ul>
+
+    <footer><p>© 2026 Jona</p></footer>
+  </main>
 </body>
 </html>
