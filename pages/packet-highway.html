@@ -2,30 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Packet Highway</title>
-  <meta name="description" content="An interactive visual guide to network packets, protocols and Wireshark — packets as cars on a highway." />
-  <meta name="keywords" content="Jona, Packet Highway, Networking, CCNA, Wireshark" />
+  <title>Packet Highway | Jona</title>
+  <meta name="description" content="An interactive visual guide to network packets, protocols and Wireshark: packets as cars on a highway." />
   <meta name="author" content="Jona" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <meta name="theme-color" content="#4a0c1d" />
+  <meta property="og:title" content="Packet Highway | Jona" />
+  <meta property="og:description" content="An interactive visual guide to network packets, protocols and Wireshark: packets as cars on a highway." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jiglo.ca/pages/packet-highway.html" />
+  <meta property="og:image" content="https://jiglo.ca/images/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/images/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/images/icon-180.png" />
+  <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css?v=1" />
+  <script src="/js/cloth.js?v=1" defer></script>
   <style>
     /* ---------- Packet Highway page-specific styles ---------- */
     .ph-wrap {
-      max-width: 1100px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 0 1.5rem 4rem;
+      padding: 0 var(--edge) 2rem;
     }
-    .ph-header { text-align: center; margin: 1.25rem 0 2rem; }
-    .ph-header h1 {
-      margin-bottom: 0.4rem;
-      background: linear-gradient(120deg, #f5e6c8 0%, var(--accent) 60%, #f5a524 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-    .ph-tagline { color: var(--text-muted); font-size: 1.02rem; max-width: 680px; margin: 0 auto; }
 
     .ph-howto {
       display: grid;
@@ -36,36 +36,33 @@
     .ph-howto .step {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 0.9rem 1.1rem;
       font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.55;
     }
-    .ph-howto .step b { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; display:block; margin-bottom: 0.2rem; letter-spacing: 0.05em; }
+    .ph-howto .step b { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; display:block; margin-bottom: 0.2rem; }
     .ph-howto .step code { color: var(--accent-2); }
 
     /* ---------- Highway panel ---------- */
     .ph-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 25px 70px -30px rgba(0,0,0,0.7);
       margin-bottom: 1.25rem;
     }
     .ph-panel-title {
       display: flex; align-items: center; justify-content: space-between;
       padding: 0.7rem 1.1rem;
       border-bottom: 1px solid var(--border-soft);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
     .ph-panel-title .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#34d399; margin-right:0.5rem; box-shadow:0 0 8px #34d399; animation: ph-pulse 2s infinite; }
     @keyframes ph-pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
 
-    #highway { display: block; width: 100%; height: 380px; cursor: pointer; background: #0b0e13; }
+    #highway { display: block; width: 100%; height: 380px; cursor: pointer; background: #1f0610; }
 
     .ph-controls {
       display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.4rem;
@@ -73,23 +70,21 @@
       border-top: 1px solid var(--border-soft);
       background: var(--bg-elev);
     }
-    .ph-ctl { display: flex; align-items: center; gap: 0.55rem; font-family:'JetBrains Mono',monospace; font-size: 0.74rem; color: var(--text-muted); letter-spacing: 0.03em; }
+    .ph-ctl { display: flex; align-items: center; gap: 0.55rem; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; color: var(--text-muted); }
     .ph-ctl input[type=range] { width: 110px; accent-color: var(--accent); cursor: pointer; }
     .ph-ctl .val { color: var(--text); min-width: 3.2em; }
     .ph-btn {
-      background: transparent; color: var(--accent); border: 1px solid var(--accent);
-      border-radius: 8px; padding: 0.35rem 0.9rem; margin: 0;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; cursor: pointer;
+      background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 0.35rem 0.9rem; margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; cursor: pointer;
       transition: background .2s, color .2s;
     }
     .ph-btn:hover { background: var(--accent); color: var(--bg); transform:none; }
 
     .ph-filters { display: flex; align-items:center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--border-soft); }
-    .ph-filters .lbl { font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-muted); margin-right:0.3rem; }
+    .ph-filters .lbl { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.72rem; color:var(--text-muted); margin-right:0.3rem; }
     .ph-chip {
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
-      border-radius: 999px; padding: 0.22rem 0.8rem; margin: 0;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); padding: 0.22rem 0.8rem; margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; cursor: pointer;
       transition: all .15s;
     }
     .ph-chip:hover { border-color: var(--accent); color: var(--text); background: var(--bg-card); transform: none; }
@@ -98,11 +93,11 @@
 
     .ph-stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
     .ph-stat {
-      flex: 1 1 130px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      flex: 1 1 130px; background: var(--bg-card); border: 1px solid var(--border);
       padding: 0.7rem 1rem; text-align: center;
     }
-    .ph-stat .n { font-family:'Fraunces',serif; font-size: 1.5rem; font-weight: 600; color: var(--text); }
-    .ph-stat .l { font-family:'JetBrains Mono',monospace; font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); }
+    .ph-stat .n { font-family:inherit; font-weight: 750; font-stretch: 118%; color: var(--text); }
+    .ph-stat .l { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.68rem; color: var(--text-muted); }
     .ph-stat.lost .n { color: #f87171; }
     .ph-stat.retx .n { color: var(--accent); }
     .ph-stat.ok .n { color: #34d399; }
@@ -110,11 +105,11 @@
     /* ---------- Capture table + dissection ---------- */
     .ph-cols { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.25rem; margin-bottom: 2rem; }
     .ph-capture-scroll { height: 320px; overflow-y: auto; }
-    table.ph-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+    table.ph-table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; }
     .ph-table thead th {
       position: sticky; top: 0; background: var(--bg-elev); color: var(--text-muted);
-      text-align: left; padding: 0.45rem 0.6rem; font-weight: 500; letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--border); z-index: 2; text-transform: uppercase; font-size: 0.65rem;
+      text-align: left; padding: 0.45rem 0.6rem; font-weight: 500;
+      border-bottom: 1px solid var(--border); z-index: 2; font-size: 0.65rem;
     }
     .ph-table tbody td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--border-soft); color: var(--text); white-space: nowrap; }
     .ph-table tbody tr { cursor: pointer; border-left: 3px solid transparent; }
@@ -131,9 +126,9 @@
     .ph-table tr.retx td { color: #ffb4a8; background: rgba(248,113,113,0.10); }
     .ph-table td.proto { font-weight: 700; }
 
-    .ph-dissect { padding: 0.9rem 1rem; height: 320px; overflow-y: auto; font-family:'JetBrains Mono',monospace; font-size: 0.76rem; }
-    .ph-dissect .empty { color: var(--text-muted); font-style: italic; padding: 1rem 0.25rem; font-family: 'Inter', sans-serif; }
-    .ph-dissect details { margin-bottom: 0.45rem; border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; }
+    .ph-dissect { padding: 0.9rem 1rem; height: 320px; overflow-y: auto; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.76rem; }
+    .ph-dissect .empty { color: var(--text-muted); font-style: italic; padding: 1rem 0.25rem; font-family: inherit; }
+    .ph-dissect details { margin-bottom: 0.45rem; border: 1px solid var(--border-soft); overflow: hidden; }
     .ph-dissect summary {
       cursor: pointer; padding: 0.4rem 0.7rem; background: var(--bg-elev);
       color: var(--accent-2); font-weight: 600; font-size: 0.74rem; list-style: none;
@@ -149,49 +144,48 @@
     /* ---------- Legend ---------- */
     .ph-legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .ph-veh-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg-card); border: 1px solid var(--border);
       padding: 1rem 1.1rem; transition: border-color .2s;
     }
-    .ph-veh-card:hover { border-color: rgba(245,165,36,0.5); }
+    .ph-veh-card:hover { border-color: var(--accent); }
     .ph-veh-card canvas { display: block; margin-bottom: 0.4rem; }
     .ph-veh-card h3 { font-size: 1.02rem; margin-bottom: 0.3rem; }
     .ph-veh-card p { font-size: 0.85rem; margin-bottom: 0.45rem; line-height: 1.55; }
-    .ph-veh-card .meta { font-family:'JetBrains Mono',monospace; font-size: 0.7rem; color: var(--text-muted); }
-    .ph-veh-card .meta code { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 5px; padding: 1px 7px; color: var(--accent); }
+    .ph-veh-card .meta { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.7rem; color: var(--text-muted); }
+    .ph-veh-card .meta code { background: var(--bg-elev); border: 1px solid var(--border); padding: 1px 7px; color: var(--accent); }
 
     table.ph-events { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 1.25rem; }
-    .ph-events th { text-align: left; font-family:'JetBrains Mono',monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+    .ph-events th { text-align: left; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.68rem; color: var(--text-muted); padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
     .ph-events td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border-soft); color: var(--text); vertical-align: top; line-height: 1.5; }
     .ph-events td:first-child { white-space: nowrap; font-weight: 600; }
     .ph-events td .mut { color: var(--text-muted); }
 
     .ph-ws-tip {
-      background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--accent-2);
-      border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.65;
+      background: var(--bg-card); border: 1px solid var(--border);  padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.65;
     }
     .ph-ws-tip b { color: var(--accent-2); }
 
     /* ---------- Terminal ---------- */
-    .ph-term-panel { background: #0a0d12; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 25px 70px -30px rgba(0,0,0,0.7); }
+    .ph-term-panel { background: #240510; border: 1px solid var(--border); overflow: hidden; }
     .ph-term-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.6rem 1rem; background: var(--bg-elev); border-bottom: 1px solid var(--border-soft); }
     .ph-term-bar .tl { width: 11px; height: 11px; border-radius: 50%; }
     .ph-term-bar .tl.r { background: #f87171; } .ph-term-bar .tl.y { background: #fbbf24; } .ph-term-bar .tl.g { background: #34d399; }
-    .ph-term-bar .ttl { margin-left: 0.6rem; font-family:'JetBrains Mono',monospace; font-size: 0.74rem; color: var(--text-muted); }
-    .ph-term { height: 300px; overflow-y: auto; padding: 0.9rem 1.1rem; font-family:'JetBrains Mono',monospace; font-size: 0.8rem; line-height: 1.55; cursor: text; }
-    .ph-term .ln { white-space: pre-wrap; word-break: break-word; color: #c9d1d9; }
-    .ph-term .ln.cmd { color: #e6edf3; font-weight: 600; }
+    .ph-term-bar .ttl { margin-left: 0.6rem; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; color: var(--text-muted); }
+    .ph-term { height: 300px; overflow-y: auto; padding: 0.9rem 1.1rem; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; line-height: 1.55; cursor: text; }
+    .ph-term .ln { white-space: pre-wrap; word-break: break-word; color: #ecd5b4; }
+    .ph-term .ln.cmd { color: var(--cream); font-weight: 600; }
     .ph-term .ln.ok { color: #34d399; }
     .ph-term .ln.err { color: #f87171; }
-    .ph-term .ln.dim { color: #8b949e; font-style: italic; }
+    .ph-term .ln.dim { color: var(--cream-soft); font-style: italic; }
     .ph-term .ln.accent { color: var(--accent); }
     .ph-term-input { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem 0.8rem; }
-    .ph-term-input .prompt { font-family:'JetBrains Mono',monospace; font-size: 0.8rem; color: #34d399; white-space: nowrap; }
+    .ph-term-input .prompt { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #34d399; white-space: nowrap; }
     .ph-term-input input {
       flex: 1; background: transparent; border: none; outline: none;
-      font-family:'JetBrains Mono',monospace; font-size: 0.8rem; color: #e6edf3; caret-color: var(--accent);
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: var(--cream); caret-color: var(--accent);
     }
     .ph-quick { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--border-soft); background: var(--bg-elev); }
-    .ph-quick .lbl { font-family:'JetBrains Mono',monospace; font-size: 0.7rem; color: var(--text-muted); align-self: center; margin-right: 0.25rem; }
+    .ph-quick .lbl { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.7rem; color: var(--text-muted); align-self: center; margin-right: 0.25rem; }
 
     footer.ph-footer { text-align:center; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
 
@@ -200,36 +194,61 @@
       .ph-howto { grid-template-columns: 1fr; }
       #highway { height: 320px; }
     }
+    .ph-wrap h2 { margin: 2.75rem 0 .8rem; }
+    .ph-wrap h3 { font-stretch: 112%; }
+    .ph-btn, .ph-chip { -webkit-appearance: none; appearance: none; min-height: 34px; }
+    .ph-panel, .ph-howto .step, .ph-stat, .ph-veh-card, .ph-term-panel, .ph-ws-tip { border: 0; }
+    .ph-howto .step b, .ph-panel-title, .ph-filters .lbl, .ph-stat .l, .ph-events th, .ph-quick .lbl, .ph-ctl { font-family: inherit; font-size: .95rem; }
+    .ph-howto .step { font-size: 1rem; }
+    .ph-howto .step b { font-size: 1.1rem; font-weight: 700; font-stretch: 112%; }
+    .ph-stat .n { font-size: 1.9rem; line-height: 1.2; }
+    .ph-veh-card p, table.ph-events, .ph-ws-tip { font-size: 1rem; }
+    .ph-events td, .ph-events th { border-bottom: 1px solid var(--border-soft); }
+    .ph-wrap code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+    @media (max-width: 560px) {
+      .ph-events, .ph-events tbody, .ph-events tr, .ph-events td { display: block; }
+      .ph-events thead { display: none; }
+      .ph-events tr { border-bottom: 1px solid var(--border-soft); padding: .9rem 0; }
+      .ph-events td { border: 0; padding: .15rem 0; }
+      .ph-term { height: 260px; }
+    }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-1RMRF0MZMG");
+  </script>
 </head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-1RMRF0MZMG');
-</script>
-
 <body>
-  <a class="back-link" href="/" onclick="if(history.length>1){history.back();return false;}">Back</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Jona, front page">Jona <span lang="pa">ਜੋਨਾ</span></a>
+  <a href="#pages">Pages</a>
+</header>
+<canvas class="band" data-word="highway" data-silk="rani leaf" aria-hidden="true"></canvas>
+<main id="main" class="page">
+  <div class="wrap">
+    <div class="title">
+      <img src="/images/stitch/highway.svg" alt="" width="180" height="140" />
+      <h1 class="silk">The Packet Highway</h1>
+    </div>
+    <p class="lead" style="max-width:62ch">Every piece of data your computer sends is chopped into <b>packets</b>, little cars carrying a slice of cargo across the network. Watch them drive, crash, and get re-sent, then dissect them like you would in Wireshark.</p>
+  </div>
 
   <div class="ph-wrap">
-    <header class="ph-header fade-in">
-      <h1>The Packet Highway</h1>
-      <p class="ph-tagline">Every piece of data your computer sends is chopped into <b style="color:var(--text)">packets</b> — little cars carrying a slice of cargo across the network. Watch them drive, crash, and get re-sent, then dissect them like you would in Wireshark.</p>
-    </header>
 
-    <div class="ph-howto fade-in delay-1">
-      <div class="step"><b>1 · WATCH</b>Each car below is one packet driving between <i>Your PC</i> and the <i>Internet</i>. Top lanes go out, bottom lanes come back.</div>
-      <div class="step"><b>2 · DISSECT</b>Click any car (or any row in the capture table) to open it up, layer by layer — exactly like Wireshark's packet details pane.</div>
-      <div class="step"><b>3 · BREAK IT</b>Crank the <i>packet loss</i> slider, then run <code>ping 8.8.8.8</code> in the terminal at the bottom. Watch your pings literally go up in flames.</div>
+    <div class="ph-howto">
+      <div class="step"><b>1. Watch</b>Each car below is one packet driving between <i>Your PC</i> and the <i>Internet</i>. Top lanes go out, bottom lanes come back.</div>
+      <div class="step"><b>2. Dissect</b>Click any car (or any row in the capture table) to open it up, layer by layer — exactly like Wireshark's packet details pane.</div>
+      <div class="step"><b>3. Break it</b>Crank the <i>packet loss</i> slider, then run <code>ping 8.8.8.8</code> in the terminal at the bottom. Watch your pings literally go up in flames.</div>
     </div>
 
     <!-- ============ HIGHWAY ============ -->
-    <section class="ph-panel fade-in delay-2">
-      <div class="ph-panel-title"><span><span class="dot"></span>Live traffic — interface eth0</span><span id="simClock">t = 0.0s</span></div>
+    <section class="ph-panel">
+      <div class="ph-panel-title"><span><span class="dot"></span>Live traffic on eth0</span><span id="simClock">t = 0.0s</span></div>
       <canvas id="highway"></canvas>
       <div class="ph-controls">
         <button class="ph-btn" id="btnPause">❚❚ Pause</button>
@@ -238,7 +257,7 @@
         <label class="ph-ctl">Speed <input type="range" id="ctlSpeed" min="40" max="220" value="100"><span class="val" id="valSpeed">1.0×</span></label>
       </div>
       <div class="ph-filters">
-        <span class="lbl">DISPLAY FILTER:</span>
+        <span class="lbl">Display filter</span>
         <button class="ph-chip on" data-f="all">all</button>
         <button class="ph-chip" data-f="tcp">tcp</button>
         <button class="ph-chip" data-f="udp">udp</button>
@@ -250,7 +269,7 @@
       </div>
     </section>
 
-    <div class="ph-stats fade-in delay-2">
+    <div class="ph-stats">
       <div class="ph-stat"><div class="n" id="stCaptured">0</div><div class="l">Packets captured</div></div>
       <div class="ph-stat ok"><div class="n" id="stDelivered">0</div><div class="l">Delivered</div></div>
       <div class="ph-stat lost"><div class="n" id="stLost">0</div><div class="l">🔥 Lost</div></div>
@@ -258,12 +277,12 @@
     </div>
 
     <!-- ============ CAPTURE + DISSECTION ============ -->
-    <h2>The capture — Wireshark's two panes</h2>
+    <h2>The capture: Wireshark's two panes</h2>
     <p>Left: the <b style="color:var(--text)">packet list</b> — one row per car, newest at the bottom. Right: the <b style="color:var(--text)">packet details</b> — the selected packet opened up layer by layer (Ethernet → IP → TCP/UDP/ICMP → application). Click around!</p>
     <div class="ph-cols">
       <div class="ph-panel" style="margin:0">
-        <div class="ph-panel-title"><span>Packet list</span><label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;text-transform:none"><input type="checkbox" id="chkScroll" checked style="accent-color:var(--accent)">auto-scroll</label></div>
-        <div class="ph-capture-scroll" id="capScroll">
+        <div class="ph-panel-title"><span>Packet list</span><label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer"><input type="checkbox" id="chkScroll" checked style="accent-color:var(--accent)">auto-scroll</label></div>
+        <div class="ph-capture-scroll" id="capScroll" tabindex="0" role="region" aria-label="Packet list">
           <table class="ph-table">
             <thead><tr><th>No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Proto</th><th>Len</th><th>Info</th></tr></thead>
             <tbody id="capBody"></tbody>
@@ -299,7 +318,7 @@
     <!-- ============ TERMINAL ============ -->
     <h2>The network toolbox</h2>
     <p>A little terminal wired straight into the highway: every command sends <i>real</i> cars up there. Crank packet loss and watch <code style="color:var(--accent-2)">ping</code> time out while <code style="color:var(--accent-2)">ssh</code> shrugs it off — that's UDP/ICMP vs TCP in one experiment.</p>
-    <section class="ph-term-panel fade-in">
+    <section class="ph-term-panel">
       <div class="ph-term-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="ttl">student@packet-highway: ~</span></div>
       <div class="ph-term" id="termOut"></div>
       <form class="ph-term-input" id="termForm" autocomplete="off">
@@ -307,7 +326,7 @@
         <input type="text" id="termIn" spellcheck="false" placeholder="type 'help' to see commands…" aria-label="terminal input" />
       </form>
       <div class="ph-quick">
-        <span class="lbl">TRY:</span>
+        <span class="lbl">Try</span>
         <button class="ph-chip" data-cmd="ping 8.8.8.8">ping 8.8.8.8</button>
         <button class="ph-chip" data-cmd="nslookup google.com">nslookup google.com</button>
         <button class="ph-chip" data-cmd="traceroute cisco.com">traceroute cisco.com</button>
@@ -316,11 +335,31 @@
         <button class="ph-chip" data-cmd="help">help</button>
       </div>
     </section>
-
-    <footer class="ph-footer">
-      <p>Built while studying for the CCNA · Packets were harmed in the making of this page 🔥 · © 2026 Jona</p>
-    </footer>
   </div>
+</main>
+
+<footer class="foot wrap">
+  <hr class="seam" />
+  <nav id="pages" aria-label="Pages">
+    <h2>Pages</h2>
+    <ul>
+      <li><a href="/">Front page</a></li>
+      <li><a href="/pages/quotes.html">Quotes</a></li>
+      <li><a href="/pages/packet-highway.html" aria-current=page>Packet Highway</a></li>
+      <li><a href="/pages/videos.html">Videos</a></li>
+      <li><a href="/pages/usefullinks.html">Useful links</a></li>
+      <li><a href="/pages/motivation.html">Motivation</a></li>
+      <li><a href="/pages/anime.html">Anime</a></li>
+      <li><a href="/pages/gym.html">Gym</a></li>
+      <li><a href="/pages/anxiety.html">Anxiety</a></li>
+      <li><a href="/pages/books.html">Books</a></li>
+      <li><a href="/pages/timeline.html">Timeline</a></li>
+    </ul>
+  </nav>
+  <p>The border up top spells “highway” in binary. Bright silk is 1, plain is 0.</p>
+  <p>Built while studying for the CCNA. Packets were harmed in the making of this page 🔥</p>
+  <p>© 2026 Jona</p>
+</footer>
 
 <script>
 (() => {
@@ -739,7 +778,7 @@ function drawScene() {
 
   // night sky + stars
   const sky = ctx.createLinearGradient(0, 0, 0, g.roadTop);
-  sky.addColorStop(0, '#0b0e13'); sky.addColorStop(1, '#10151d');
+  sky.addColorStop(0, '#1f0610'); sky.addColorStop(1, '#2e0a19');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, g.roadTop);
   ctx.fillStyle = 'rgba(230,237,243,0.5)';
   for (const [sx, sy, tw] of STARS) {
@@ -749,11 +788,11 @@ function drawScene() {
   ctx.globalAlpha = 1;
 
   // grass below road
-  ctx.fillStyle = '#0d1219';
+  ctx.fillStyle = '#280715';
   ctx.fillRect(0, g.roadTop + g.roadH, W, H - g.roadTop - g.roadH);
 
   // asphalt
-  ctx.fillStyle = '#191f29';
+  ctx.fillStyle = '#3a1423';
   ctx.fillRect(0, g.roadTop, W, g.roadH);
 
   // shoulders
@@ -773,7 +812,7 @@ function drawScene() {
 
   // direction arrows
   ctx.fillStyle = 'rgba(230,237,243,0.18)';
-  ctx.font = '14px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+  ctx.font = '14px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
   for (let i = 0; i < 4; i++) {
     const ch = i < 2 ? '→' : '←';
     for (let x = W * 0.3; x < W * 0.8; x += W * 0.4) ctx.fillText(ch, x, g.laneY(i) + 5);
@@ -783,12 +822,12 @@ function drawScene() {
   const gw = Math.min(330, W * 0.4), gx = (W - gw) / 2, gy = 14;
   ctx.fillStyle = 'rgba(230,237,243,0.25)';
   ctx.fillRect(gx + 6, gy, 4, g.roadTop - gy); ctx.fillRect(gx + gw - 10, gy, 4, g.roadTop - gy);
-  ctx.fillStyle = '#14532d'; ctx.strokeStyle = 'rgba(230,237,243,0.5)'; ctx.lineWidth = 1.5;
+  ctx.fillStyle = '#1f6b45'; ctx.strokeStyle = 'rgba(230,237,243,0.5)'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.roundRect(gx, gy, gw, 44, 6); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e6edf3'; ctx.font = '600 15px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#fdeccb'; ctx.font = '600 15px ui-monospace, Menlo, monospace';
   ctx.fillText('PACKET HIGHWAY', gx + gw / 2, gy + 19);
-  ctx.font = '10px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(230,237,243,0.75)';
-  ctx.fillText('YOUR PC ⇄ INTERNET · NEXT EXIT 127.0.0.1', gx + gw / 2, gy + 35);
+  ctx.font = '10px ui-monospace, Menlo, monospace'; ctx.fillStyle = 'rgba(230,237,243,0.75)';
+  ctx.fillText(gw < 270 ? 'NEXT EXIT 127.0.0.1' : 'YOUR PC ⇄ INTERNET · NEXT EXIT 127.0.0.1', gx + gw / 2, gy + 35);
 
   drawEndpoint(geo.x0 - 46, '💻', 'Your PC', MY_IP);
   drawEndpoint(geo.x1 + 46, '🌐', 'Internet', 'many servers');
@@ -797,12 +836,12 @@ function drawScene() {
 function drawEndpoint(x, emoji, name, sub) {
   const y = geo.roadTop + geo.roadH / 2;
   ctx.save();
-  ctx.fillStyle = '#1a212c'; ctx.strokeStyle = '#262d39'; ctx.lineWidth = 1.5;
+  ctx.fillStyle = '#560f23'; ctx.strokeStyle = '#8a3350'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.roundRect(x - 40, y - 52, 80, 104, 12); ctx.fill(); ctx.stroke();
   ctx.textAlign = 'center';
   ctx.font = '30px serif'; ctx.fillText(emoji, x, y - 8);
-  ctx.font = '600 11px "Inter", sans-serif'; ctx.fillStyle = '#e6edf3'; ctx.fillText(name, x, y + 16);
-  ctx.font = '9px "JetBrains Mono", monospace'; ctx.fillStyle = '#8b949e'; ctx.fillText(sub, x, y + 32);
+  ctx.font = '600 11px Anek, sans-serif'; ctx.fillStyle = '#fdeccb'; ctx.fillText(name, x, y + 16);
+  ctx.font = '9px ui-monospace, Menlo, monospace'; ctx.fillStyle = '#e4c7a8'; ctx.fillText(sub, x, y + 32);
   ctx.restore();
 }
 
@@ -814,11 +853,11 @@ function drawVehicle(c, vehicle, color, x, y, dir, opt = {}) {
   c.scale(dir, 1);
   c.globalAlpha = a;
 
-  const dark = '#0a0c10';
+  const dark = '#14040a';
   if (vehicle === 'truck') {
     const L = 74, Wd = 21;
     wheels(c, [[-24, Wd / 2 + 1], [-24, -Wd / 2 - 1], [8, Wd / 2 + 1], [8, -Wd / 2 - 1], [26, Wd / 2 + 1], [26, -Wd / 2 - 1]]);
-    c.fillStyle = '#272f3e'; c.strokeStyle = color; c.lineWidth = 1.5;
+    c.fillStyle = '#4d1c2f'; c.strokeStyle = color; c.lineWidth = 1.5;
     c.beginPath(); c.roundRect(-L / 2, -Wd / 2 - 1, L - 22, Wd + 2, 4); c.fill(); c.stroke();
     c.fillStyle = color;
     c.beginPath(); c.roundRect(L / 2 - 19, -Wd / 2 + 1, 19, Wd - 2, 4); c.fill();
@@ -829,7 +868,7 @@ function drawVehicle(c, vehicle, color, x, y, dir, opt = {}) {
     wheels(c, [[-8, 0], [9, 0]], 3.4);
     c.fillStyle = color;
     c.beginPath(); c.roundRect(-9, -3, 19, 6, 3); c.fill();
-    c.fillStyle = '#10151d';
+    c.fillStyle = '#2e0a19';
     c.beginPath(); c.arc(-1, 0, 3.6, 0, 7); c.fill();
     c.fillStyle = 'rgba(255,247,214,0.95)';
     c.beginPath(); c.arc(10.5, 0, 1.6, 0, 7); c.fill();
@@ -902,7 +941,7 @@ function drawCar(car) {
   // label
   if (!burning && car.label) {
     ctx.save(); ctx.globalAlpha = alpha;
-    ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+    ctx.font = '600 10px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
     const ly = car.lane < 2 ? y - 22 : y + 28;
     if (car.isRetx) {
       ctx.fillStyle = '#f87171';
@@ -936,7 +975,7 @@ function drawParticles(dt) {
 }
 
 function drawFloats(dt) {
-  ctx.textAlign = 'center'; ctx.font = '700 11px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center'; ctx.font = '700 11px ui-monospace, Menlo, monospace';
   for (const f of sim.floats) {
     f.life -= dt; f.y -= 18 * dt;
     ctx.globalAlpha = Math.max(f.life / f.max, 0);
