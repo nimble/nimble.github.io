@@ -8,16 +8,21 @@
   <meta name="author" content="Jona" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=4" />
+  <meta name="theme-color" content="#95afaf" />
+  <link rel="stylesheet" href="/css/arena.css?v=1" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/cinzel.woff2" crossorigin />
+  <script src="/js/cape.js?v=1" defer></script>
+  <script src="/js/arena.js?v=1" defer></script>
   <style>
     /* ---------- Packet Highway page-specific styles ---------- */
     .ph-wrap {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 1.25rem 1.5rem 4rem;
+      padding: 7rem 1.25rem 4rem;
     }
     .ph-header { margin: 0 0 2rem; }
-    .ph-header h1 { margin-bottom: 0.6rem; }
+    .ph-wrap h2 { text-align: left; font-size: clamp(1.6rem, 6vw, 2.2rem); margin: 3.5rem 0 1.1rem; }
+    .ph-wrap > p { margin-bottom: 1.25rem; }
     .ph-tagline { color: var(--text-muted); font-size: 1.02rem; max-width: 680px; }
 
     .ph-howto {
@@ -211,11 +216,14 @@
   gtag('config', 'G-1RMRF0MZMG');
 </script>
 
-<body>
+<body class="inner" data-scene="inner">
+  <canvas id="cape" aria-hidden="true" data-cfg='{"sky":"/images/arena/sky.webp","skyTall":"/images/arena/sky-tall.webp","mask":"/images/arena/plume.png","end":"/images/arena/end.webp","body":{"src":"/images/arena/gladiator.webp","w":1100,"h":1706},"shoulder":[0.76,0.531],"blade":[0.124,0.525,0.065,0.019]}'></canvas>
+  <header class="hero">
+    <a class="back" href="/">Back</a>
+    <h1 class="cut" data-t="The Packet&#10;Highway"><span>The Packet</span> <span>Highway</span><i></i></h1>
+  </header>
   <div class="ph-wrap">
-    <a class="back-link" href="/">Back</a>
     <header class="ph-header fade-in">
-      <h1>The Packet Highway</h1>
       <p class="ph-tagline">Every piece of data your computer sends is chopped into <b style="color:var(--text)">packets</b> — little cars carrying a slice of cargo across the network. Watch them drive, crash, and get re-sent, then dissect them like you would in Wireshark.</p>
     </header>
 
@@ -1332,5 +1340,9 @@ requestAnimationFrame(ts => { lastTs = ts; requestAnimationFrame(frame); });
 
 })();
 </script>
+  <footer class="end">
+    <img class="planted" src="/images/arena/planted.webp" width="900" height="800" alt="His sword, planted in the sand of the arena" loading="lazy">
+    <p>© 2026 Jona</p>
+  </footer>
 </body>
 </html>

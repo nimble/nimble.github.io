@@ -6,9 +6,16 @@
   <meta name="description" content="Sharing my anxiety journey and the path to overcoming it." />
   <meta name="author" content="Jona" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#a9bbaa" />
+  <meta name="theme-color" content="#95afaf" />
+  <meta property="og:title" content="Anxiety" />
+  <meta property="og:description" content="Sharing my anxiety journey and the path to overcoming it." />
+  <meta property="og:image" content="https://jiglo.ca/images/arena/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=4" />
+  <link rel="stylesheet" href="/css/arena.css?v=1" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/cinzel.woff2" crossorigin />
+  <script src="/js/cape.js?v=1" defer></script>
+  <script src="/js/arena.js?v=1" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
   <script>
@@ -18,19 +25,25 @@
     gtag("config", "G-1RMRF0MZMG");
   </script>
 </head>
-<body>
+<body class="inner" data-scene="inner">
+  <canvas id="cape" aria-hidden="true" data-cfg='{"sky":"/images/arena/sky.webp","skyTall":"/images/arena/sky-tall.webp","mask":"/images/arena/plume.png","end":"/images/arena/end.webp","body":{"src":"/images/arena/gladiator.webp","w":1100,"h":1706},"shoulder":[0.76,0.531],"blade":[0.124,0.525,0.065,0.019]}'></canvas>
+  <header class="hero">
+    <a class="back" href="/">Back</a>
+    <h1 class="cut" data-t="Anxiety"><span>Anxiety</span><i></i></h1>
+  </header>
   <main class="page">
-    <a class="back-link" href="/">Back</a>
-    <h1>Anxiety</h1>
-    <hr>
     <p>Sharing my Anxiety journey and the path to overcoming it :) I haven't written this part yet. Until then, here are a few quotes for when your head gets loud.</p>
 
-    <blockquote>"Before you go to bed tonight remember this: Nothing kills you more than your own mind. Stop stressing over things you can’t control. Breathe. Let your mind rest. You’re going to be okay, I promise."<cite>~ Prello, <a href="https://x.com/DPrello">@DPrello</a></cite></blockquote>
-    <blockquote>"When a bad thought arrives<br>Remember you are the observer"<cite>~ Starseed, <a href="https://x.com/TheeStarseed">@TheeStarseed</a></cite></blockquote>
-    <blockquote>"So don’t be anxious about tomorrow. God will take care of your tomorrow too. Live one day at a time."<cite>~ Matthew 6:34, The Living Bible, posted by <a href="https://x.com/LumenX_">@LumenX_</a></cite></blockquote>
-    <blockquote>"Your brain is powerful enough to create fear. Now imagine what it can do when it creates hope."<cite>~ Deep Psychology, <a href="https://x.com/DeepPsycho_HQ">@DeepPsycho_HQ</a></cite></blockquote>
-    <blockquote>"A good night’s sleep can make yesterday’s problems look slightly less dramatic."<cite>~ <a href="https://x.com/bigfaszz">@bigfaszz</a></cite></blockquote>
-    <blockquote>"If you can overthink the worst, why can’t you overthink the best."<cite>~ venom, <a href="https://x.com/venom1s">@venom1s</a></cite></blockquote>
+    <article class="q"><blockquote>"Before you go to bed tonight remember this: Nothing kills you more than your own mind. Stop stressing over things you can’t control. Breathe. Let your mind rest. You’re going to be okay, I promise."<cite>~ Prello, <a href="https://x.com/DPrello">@DPrello</a></cite></blockquote></article>
+    <article class="q"><blockquote>"When a bad thought arrives<br>Remember you are the observer"<cite>~ Starseed, <a href="https://x.com/TheeStarseed">@TheeStarseed</a></cite></blockquote></article>
+    <article class="q"><blockquote>"So don’t be anxious about tomorrow. God will take care of your tomorrow too. Live one day at a time."<cite>~ Matthew 6:34, The Living Bible, posted by <a href="https://x.com/LumenX_">@LumenX_</a></cite></blockquote></article>
+    <article class="q"><blockquote>"Your brain is powerful enough to create fear. Now imagine what it can do when it creates hope."<cite>~ Deep Psychology, <a href="https://x.com/DeepPsycho_HQ">@DeepPsycho_HQ</a></cite></blockquote></article>
+    <article class="q"><blockquote>"A good night’s sleep can make yesterday’s problems look slightly less dramatic."<cite>~ <a href="https://x.com/bigfaszz">@bigfaszz</a></cite></blockquote></article>
+    <article class="q"><blockquote>"If you can overthink the worst, why can’t you overthink the best."<cite>~ venom, <a href="https://x.com/venom1s">@venom1s</a></cite></blockquote></article>
   </main>
+  <footer class="end">
+    <img class="planted" src="/images/arena/planted.webp" width="900" height="800" alt="His sword, planted in the sand of the arena" loading="lazy">
+    <p>© 2026 Jona</p>
+  </footer>
 </body>
 </html>

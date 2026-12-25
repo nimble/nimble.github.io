@@ -6,9 +6,16 @@
   <meta name="description" content="My learning adventures timeline." />
   <meta name="author" content="Jona" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#a9bbaa" />
+  <meta name="theme-color" content="#95afaf" />
+  <meta property="og:title" content="Timeline" />
+  <meta property="og:description" content="My learning adventures timeline." />
+  <meta property="og:image" content="https://jiglo.ca/images/arena/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=4" />
+  <link rel="stylesheet" href="/css/arena.css?v=1" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/cinzel.woff2" crossorigin />
+  <script src="/js/cape.js?v=1" defer></script>
+  <script src="/js/arena.js?v=1" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
   <script>
@@ -18,29 +25,28 @@
     gtag("config", "G-1RMRF0MZMG");
   </script>
 </head>
-<body>
+<body class="inner" data-scene="inner">
+  <canvas id="cape" aria-hidden="true" data-cfg='{"sky":"/images/arena/sky.webp","skyTall":"/images/arena/sky-tall.webp","mask":"/images/arena/plume.png","end":"/images/arena/end.webp","body":{"src":"/images/arena/gladiator.webp","w":1100,"h":1706},"shoulder":[0.76,0.531],"blade":[0.124,0.525,0.065,0.019]}'></canvas>
+  <header class="hero">
+    <a class="back" href="/">Back</a>
+    <h1 class="cut" data-t="Timeline"><span>Timeline</span><i></i></h1>
+  </header>
   <main class="page">
-    <a class="back-link" href="/">Back</a>
-    <h1>Timeline</h1>
-    <hr>
     <p>My learning adventures timeline for those who are interested. This probably won't be updated frequently.</p>
-
-    <time>10/01/2014</time>
-    <p>The oldest quote on this site.</p>
-    <time>11/26/2018</time>
-    <p>First version of this website.</p>
-    <time>11/25/2019</time>
-    <p>"La Crème De La Crème" shows up on the front page.</p>
-    <time>10/10/2021</time>
-    <p>The site moves to jiglo.ca.</p>
-    <time>10/24/2022</time>
-    <p>Quotes, anime, gym, anxiety and useful links get their own pages.</p>
-    <time>01/02/2025</time>
-    <p>Videos page.</p>
-    <time>06/10/2026</time>
-    <p><a href="/pages/packet-highway.html">Packet Highway</a>, built while studying for the CCNA.</p>
-    <time>12/24/2026</time>
-    <p>139 <a href="/pages/quotes.html#x">quotes</a> added from X.</p>
+    <ol class="blade">
+      <li><time>10/01/2014</time> <p>The oldest quote on this site.</p></li>
+      <li><time>11/26/2018</time> <p>First version of this website.</p></li>
+      <li><time>11/25/2019</time> <p>"La Crème De La Crème" shows up on the front page.</p></li>
+      <li><time>10/10/2021</time> <p>The site moves to jiglo.ca.</p></li>
+      <li><time>10/24/2022</time> <p>Quotes, anime, gym, anxiety and useful links get their own pages.</p></li>
+      <li><time>01/02/2025</time> <p>Videos page.</p></li>
+      <li><time>06/10/2026</time> <p><a href="/pages/packet-highway.html">Packet Highway</a>, built while studying for the CCNA.</p></li>
+      <li><time>12/24/2026</time> <p>139 <a href="/pages/quotes.html#x">quotes</a> added from X.</p></li>
+    </ol>
   </main>
+  <footer class="end">
+    <img class="planted" src="/images/arena/planted.webp" width="900" height="800" alt="His sword, planted in the sand of the arena" loading="lazy">
+    <p>© 2026 Jona</p>
+  </footer>
 </body>
 </html>

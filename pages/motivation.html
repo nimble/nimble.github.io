@@ -6,9 +6,16 @@
   <meta name="description" content="Links that made me want to be a better programmer." />
   <meta name="author" content="Jona" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#a9bbaa" />
+  <meta name="theme-color" content="#95afaf" />
+  <meta property="og:title" content="Motivation" />
+  <meta property="og:description" content="Links that made me want to be a better programmer." />
+  <meta property="og:image" content="https://jiglo.ca/images/arena/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=4" />
+  <link rel="stylesheet" href="/css/arena.css?v=1" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/cinzel.woff2" crossorigin />
+  <script src="/js/cape.js?v=1" defer></script>
+  <script src="/js/arena.js?v=1" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
   <script>
@@ -18,17 +25,22 @@
     gtag("config", "G-1RMRF0MZMG");
   </script>
 </head>
-<body>
+<body class="inner" data-scene="inner">
+  <canvas id="cape" aria-hidden="true" data-cfg='{"sky":"/images/arena/sky.webp","skyTall":"/images/arena/sky-tall.webp","mask":"/images/arena/plume.png","end":"/images/arena/end.webp","body":{"src":"/images/arena/gladiator.webp","w":1100,"h":1706},"shoulder":[0.76,0.531],"blade":[0.124,0.525,0.065,0.019]}'></canvas>
+  <header class="hero">
+    <a class="back" href="/">Back</a>
+    <h1 class="cut" data-t="Motivation"><span>Motivation</span><i></i></h1>
+  </header>
   <main class="page">
-    <a class="back-link" href="/">Back</a>
-    <h1>Motivation</h1>
-    <hr>
     <p>A collection of links to provide some better-insight as to becoming a better programmer :)</p>
-
-    <ul>
+    <ul class="plates">
       <li><a href="https://jlongster.com/How-I-Became-Better-Programmer">How I Became a Better Programmer</a></li>
       <li><a href="https://www.youtube.com/watch?v=8tG2EHEQl9A">67 Questions w/ George Hotz</a></li>
     </ul>
   </main>
+  <footer class="end">
+    <img class="planted" src="/images/arena/planted.webp" width="900" height="800" alt="His sword, planted in the sand of the arena" loading="lazy">
+    <p>© 2026 Jona</p>
+  </footer>
 </body>
 </html>
