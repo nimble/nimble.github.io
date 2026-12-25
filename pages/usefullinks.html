@@ -6,9 +6,16 @@
   <meta name="description" content="A collection of useful links I’ve come across in my day-to-day." />
   <meta name="author" content="Jona" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#a9bbaa" />
+  <meta name="theme-color" content="#95afaf" />
+  <meta property="og:title" content="Useful Links" />
+  <meta property="og:description" content="A collection of useful links I’ve come across in my day-to-day." />
+  <meta property="og:image" content="https://jiglo.ca/images/arena/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=4" />
+  <link rel="stylesheet" href="/css/arena.css?v=1" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/cinzel.woff2" crossorigin />
+  <script src="/js/cape.js?v=1" defer></script>
+  <script src="/js/arena.js?v=1" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RMRF0MZMG"></script>
   <script>
@@ -18,64 +25,70 @@
     gtag("config", "G-1RMRF0MZMG");
   </script>
 </head>
-<body>
+<body class="inner" data-scene="inner">
+  <canvas id="cape" aria-hidden="true" data-cfg='{"sky":"/images/arena/sky.webp","skyTall":"/images/arena/sky-tall.webp","mask":"/images/arena/plume.png","end":"/images/arena/end.webp","body":{"src":"/images/arena/gladiator.webp","w":1100,"h":1706},"shoulder":[0.76,0.531],"blade":[0.124,0.525,0.065,0.019]}'></canvas>
+  <header class="hero">
+    <a class="back" href="/">Back</a>
+    <h1 class="cut" data-t="Useful&#10;Links"><span>Useful</span> <span>Links</span><i></i></h1>
+  </header>
   <main class="page">
-    <a class="back-link" href="/">Back</a>
-    <h1>Useful Links</h1>
-    <hr>
     <p>A collection of useful-links I've come across in my day-to-day which I'd love to highlight.</p>
 
     <h2>Terminal</h2>
-    <ul>
-      <li><b>Shell:</b> <a href="https://explainshell.com/">Shell Commands</a></li>
-      <li><b>Terminal Shortcuts:</b> <a href="https://jonsuh.com/blog/bash-command-line-shortcuts/">Bash Command Line Shortcuts</a></li>
-      <li><b>Tmux:</b> <a href="https://tmuxcheatsheet.com/">Tmux Cheatsheet</a></li>
-      <li><b>Vim:</b> <a href="https://www.freecodecamp.org/news/learn-linux-vim-basic-features-19134461ab85/">Vim Settings</a></li>
-      <li><b>Linux Commands Tree:</b> <a href="https://xmind.app/m/WwtB/">Linux Commands Tree</a></li>
-      <li><b>iTerm:</b> <a href="https://iterm2.com/features.html">iTerm</a></li>
-      <li><b>SFTP Tutorial:</b> <a href="https://www.digitalocean.com/community/tutorials/how-to-use-sftp-to-securely-transfer-files-with-a-remote-server">SFTP</a></li>
-      <li><b>SSH:</b> <a href="https://osxdaily.com/2011/09/30/remote-login-ssh-server-mac-os-x/">Remote Login SSH</a></li>
+    <ul class="plates">
+      <li><b>Shell</b> <a href="https://explainshell.com/">Shell Commands</a></li>
+      <li><b>Terminal Shortcuts</b> <a href="https://jonsuh.com/blog/bash-command-line-shortcuts/">Bash Command Line Shortcuts</a></li>
+      <li><b>Tmux</b> <a href="https://tmuxcheatsheet.com/">Tmux Cheatsheet</a></li>
+      <li><b>Vim</b> <a href="https://www.freecodecamp.org/news/learn-linux-vim-basic-features-19134461ab85/">Vim Settings</a></li>
+      <li><b>Linux Commands Tree</b> <a href="https://xmind.app/m/WwtB/">Linux Commands Tree</a></li>
+      <li><b>iTerm</b> <a href="https://iterm2.com/features.html">iTerm</a></li>
+      <li><b>SFTP Tutorial</b> <a href="https://www.digitalocean.com/community/tutorials/how-to-use-sftp-to-securely-transfer-files-with-a-remote-server">SFTP</a></li>
+      <li><b>SSH</b> <a href="https://osxdaily.com/2011/09/30/remote-login-ssh-server-mac-os-x/">Remote Login SSH</a></li>
     </ul>
 
     <h2>Learning</h2>
-    <ul>
-      <li><b>Advanced Topics:</b> <a href="https://missing.csail.mit.edu">Unique Topics</a></li>
-      <li><b>Julia Evans:</b> <a href="https://jvns.ca/">Amazing Content!</a></li>
-      <li><b>Smart Questions:</b> <a href="http://catb.org/~esr/faqs/smart-questions.html">Asking Smart Questions</a></li>
-      <li><b>Building Tiny Compiler:</b> <a href="https://github.com/jamiebuilds/the-super-tiny-compiler/blob/master/the-super-tiny-compiler.js">Tiny Compiler</a></li>
-      <li><b>Data Structures &amp; Algorithms:</b> <a href="https://github.com/jamiebuilds/itsy-bitsy-data-structures/blob/master/itsy-bitsy-data-structures.js">Algorithms</a></li>
-      <li><b>Recursion Visualization:</b> <a href="https://recursion.now.sh/">Recursion Visualization</a></li>
-      <li><b>Data Science:</b> <a href="https://github.com/zdelrosario/data-science-curriculum">Data Science Curriculum</a></li>
+    <ul class="plates">
+      <li><b>Advanced Topics</b> <a href="https://missing.csail.mit.edu">Unique Topics</a></li>
+      <li><b>Julia Evans</b> <a href="https://jvns.ca/">Amazing Content!</a></li>
+      <li><b>Smart Questions</b> <a href="http://catb.org/~esr/faqs/smart-questions.html">Asking Smart Questions</a></li>
+      <li><b>Building Tiny Compiler</b> <a href="https://github.com/jamiebuilds/the-super-tiny-compiler/blob/master/the-super-tiny-compiler.js">Tiny Compiler</a></li>
+      <li><b>Data Structures &amp; Algorithms</b> <a href="https://github.com/jamiebuilds/itsy-bitsy-data-structures/blob/master/itsy-bitsy-data-structures.js">Algorithms</a></li>
+      <li><b>Recursion Visualization</b> <a href="https://recursion.now.sh/">Recursion Visualization</a></li>
+      <li><b>Data Science</b> <a href="https://github.com/zdelrosario/data-science-curriculum">Data Science Curriculum</a></li>
     </ul>
 
     <h2>Git</h2>
-    <ul>
-      <li><b>New Environment Setup:</b> <a href="https://dev.to/snaka/10-things-i-always-setup-in-git-when-i-prepare-a-new-environment-d99">Git Setup</a></li>
-      <li><b>Branches:</b> <a href="https://stackoverflow.com/questions/16408300/what-are-the-differences-between-local-branch-local-tracking-branch-remote-bra/24785777">Local vs. Remote Branches</a></li>
+    <ul class="plates">
+      <li><b>New Environment Setup</b> <a href="https://dev.to/snaka/10-things-i-always-setup-in-git-when-i-prepare-a-new-environment-d99">Git Setup</a></li>
+      <li><b>Branches</b> <a href="https://stackoverflow.com/questions/16408300/what-are-the-differences-between-local-branch-local-tracking-branch-remote-bra/24785777">Local vs. Remote Branches</a></li>
     </ul>
 
     <h2>YAML, Config &amp; Auth</h2>
-    <ul>
-      <li><b>JSON 2 YAML:</b> <a href="https://www.json2yaml.com/">JSON2YAML</a></li>
-      <li><b>YAML Lint:</b> <a href="http://www.yamllint.com/">YAML Lint</a></li>
-      <li><b>YAML:</b> <a href="https://yaml.org/">YAML</a></li>
-      <li><b>Ansible - Good Practice:</b> <a href="https://redhat-cop.github.io/automation-good-practices/">Ansible - Good Practice</a></li>
-      <li><b>oAuth 2.0:</b> <a href="https://blog.bearer.sh/understanding-auth-part-1-what-is-oauth/">Understanding OAuth</a></li>
+    <ul class="plates">
+      <li><b>JSON 2 YAML</b> <a href="https://www.json2yaml.com/">JSON2YAML</a></li>
+      <li><b>YAML Lint</b> <a href="http://www.yamllint.com/">YAML Lint</a></li>
+      <li><b>YAML</b> <a href="https://yaml.org/">YAML</a></li>
+      <li><b>Ansible - Good Practice</b> <a href="https://redhat-cop.github.io/automation-good-practices/">Ansible - Good Practice</a></li>
+      <li><b>oAuth 2.0</b> <a href="https://blog.bearer.sh/understanding-auth-part-1-what-is-oauth/">Understanding OAuth</a></li>
     </ul>
 
     <h2>Regex</h2>
-    <ul>
-      <li><b>Regex:</b> <a href="https://regex101.com/">Regex 101</a></li>
-      <li><b>Regex Practice:</b> <a href="https://github.com/ziishaned/learn-regex">Learn Regex</a></li>
-      <li><b>Regex Replace:</b> <a href="https://coding.tools/regex-replace">Regex Replace Tool</a></li>
+    <ul class="plates">
+      <li><b>Regex</b> <a href="https://regex101.com/">Regex 101</a></li>
+      <li><b>Regex Practice</b> <a href="https://github.com/ziishaned/learn-regex">Learn Regex</a></li>
+      <li><b>Regex Replace</b> <a href="https://coding.tools/regex-replace">Regex Replace Tool</a></li>
     </ul>
 
     <h2>Settings</h2>
-    <ul>
-      <li><b>Mac Tips:</b> <a href="https://thume.ca/2020/09/04/macos-tips/">Mac Tips :)</a></li>
-      <li><b>Firefox:</b> <a href="https://markosaric.com/firefox/">Firefox Settings</a></li>
-      <li><b>Linux:</b> <a href="https://markosaric.com/linux/#more-27700">Linux Settings</a></li>
+    <ul class="plates">
+      <li><b>Mac Tips</b> <a href="https://thume.ca/2020/09/04/macos-tips/">Mac Tips :)</a></li>
+      <li><b>Firefox</b> <a href="https://markosaric.com/firefox/">Firefox Settings</a></li>
+      <li><b>Linux</b> <a href="https://markosaric.com/linux/#more-27700">Linux Settings</a></li>
     </ul>
   </main>
+  <footer class="end">
+    <img class="planted" src="/images/arena/planted.webp" width="900" height="800" alt="His sword, planted in the sand of the arena" loading="lazy">
+    <p>© 2026 Jona</p>
+  </footer>
 </body>
 </html>
